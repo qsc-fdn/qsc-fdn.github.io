@@ -139,13 +139,13 @@
       <div class="marquee-track">
         <span class="marquee-item"><svg><use href="#i-shield"/></svg> SLH-DSA</span>
         <span class="marquee-item"><svg><use href="#i-atom"/></svg> ML-DSA-44</span>
-        <span class="marquee-item"><svg><use href="#i-layers"/></svg> XMSS / XMSS^MT</span>
+        <span class="marquee-item"><svg><use href="#i-atom"/></svg> ML-DSA-65 / 87</span>
         <span class="marquee-item"><svg><use href="#i-network"/></svg> Proof-of-Stake</span>
         <span class="marquee-item"><svg><use href="#i-lock"/></svg> ML-KEM transport</span>
         <span class="marquee-item"><svg><use href="#i-code"/></svg> gRPC APIs</span>
         <span class="marquee-item"><svg><use href="#i-shield"/></svg> SLH-DSA</span>
         <span class="marquee-item"><svg><use href="#i-atom"/></svg> ML-DSA-44</span>
-        <span class="marquee-item"><svg><use href="#i-layers"/></svg> XMSS / XMSS^MT</span>
+        <span class="marquee-item"><svg><use href="#i-atom"/></svg> ML-DSA-65 / 87</span>
         <span class="marquee-item"><svg><use href="#i-network"/></svg> Proof-of-Stake</span>
         <span class="marquee-item"><svg><use href="#i-lock"/></svg> ML-KEM transport</span>
         <span class="marquee-item"><svg><use href="#i-code"/></svg> gRPC APIs</span>
@@ -186,10 +186,10 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Tiered signatures</span>
-          <h2 class="section-title">One chain. <span class="accent">Three post-quantum tiers.</span></h2>
+          <h2 class="section-title">One chain. <span class="accent">Two signing tiers.</span></h2>
           <p class="section-lead">
-            QSC routes value by risk: critical assets use the strongest NIST signature,
-            daily payments stay fast, and a battle-tested stateful scheme remains as a fallback.
+            QSC routes value by risk: critical assets use the strongest NIST hash-based
+            signature, while daily payments use compact, fast lattice signatures.
           </p>
         </div>
         <div class="sig-grid">
@@ -216,14 +216,14 @@
             </ul>
           </article>
           <article class="sig-card reveal" data-delay="3">
-            <span class="sig-tier"><span class="swatch"></span> Fallback tier</span>
-            <h3>XMSS / XMSS^MT</h3>
-            <p class="role">Stateful hash-based signatures with a long track record. Retained as a compatible, conservative option.</p>
+            <span class="sig-tier"><span class="swatch"></span> Higher margin</span>
+            <h3>ML-DSA-65 / ML-DSA-87</h3>
+            <p class="role">Larger lattice parameter sets for users who want a wider security margin than the daily default.</p>
             <ul class="sig-specs">
-              <li><span>Standard</span><b>RFC 8391</b></li>
-              <li><span>Capacity</span><b>2<sup>20</sup> signatures</b></li>
-              <li><span>Signature</span><b>~4,976 B</b></li>
-              <li><span>Used for</span><b>Legacy &amp; fallback</b></li>
+              <li><span>Standard</span><b>FIPS 204</b></li>
+              <li><span>Signature</span><b>~3,309 / 4,627 B</b></li>
+              <li><span>Verify</span><b>~0.3 / 0.5 ms</b></li>
+              <li><span>Used for</span><b>Optional</b></li>
             </ul>
           </article>
         </div>
@@ -245,7 +245,7 @@
           <article class="card teal reveal" data-delay="1">
             <div class="feature-icon"><svg><use href="#i-shield"/></svg></div>
             <h3>Post-quantum by default</h3>
-            <p>Tiered SLH-DSA, ML-DSA and XMSS signing is part of consensus — not an optional extension bolted onto an ECDSA chain.</p>
+            <p>Tiered SLH-DSA and ML-DSA signing is part of consensus — not an optional extension bolted onto an ECDSA chain.</p>
           </article>
           <article class="card teal reveal" data-delay="2">
             <div class="feature-icon"><svg><use href="#i-vote"/></svg></div>
