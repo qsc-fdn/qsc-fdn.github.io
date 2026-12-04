@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术 — QSC | 后量子签名、PoS 与 P2P</title>
+  <meta name="description" content="QSC 如何运作：分层后量子签名、权益证明最终性、模块化架构、加密 P2P 传输、动态费用与实测性能。">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="alternate" hreflang="en" href="https://qsc-fdn.github.io/technology.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://qsc-fdn.github.io/zh/technology.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v4.2M10.5 13l-4 3.2M13.5 13l4 3.2"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14h2"/><path d="M17 6V4.5A1.5 1.5 0 0 0 15.5 3H6"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.9 5.3.9 11.6c0 4.9 3.2 9.1 7.6 10.5.6.1.8-.2.8-.5v-2c-3.1.7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5 4.4-1.4 7.6-5.6 7.6-10.5C23.1 5.3 18.3.5 12 .5Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M8 7h8M8 10.5h6"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9M17 17l2-2M14 14l2-2"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 4 5.7 2.5 2.5 0 0 1 6.5 3Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="18" r="1.4"/></symbol>
+      <symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="m8 11 2-5h4l2 5M9 16l2 2 4-4"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.6"/><rect x="4" y="14" width="16" height="6" rx="1.6"/><path d="M7.5 7h.01M7.5 17h.01"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.2-1.3-2.2-3.2-2.7"/><ellipse cx="15" cy="11" rx="6" ry="3"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="QSC 首页">
+        <img src="../assets/img/logo.svg" alt="">
+        <span class="brand-name"><strong>QSC</strong><span>量子安全币</span></span>
+      </a>
+      <ul class="nav-links" id="nav">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="technology.html" aria-current="page">技术</a></li>
+        <li><a href="about.html">关于</a></li>
+        <li><a href="contact.html">联系</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="lang-switch" href="../technology.html" hreflang="en" lang="en">
+          <svg><use href="#i-globe"/></svg> EN
+        </a>
+        <a class="btn btn-primary" href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">
+          <svg><use href="#i-github"/></svg> GitHub
+        </a>
+        <button class="menu-toggle" type="button" aria-label="切换导航" aria-controls="nav" aria-expanded="false">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb reveal"><a href="index.html">首页</a> / <span>技术</span></div>
+        <h1 class="reveal" data-delay="1">深入了解 <span class="gradient-text">QSC</span>。</h1>
+        <p class="lead reveal" data-delay="2">
+          后量子签名、确定性权益证明和加密点对点传输，集成到一个你现在就能运行的模块化 Python 节点中。
+        </p>
+        <div class="hero-meta reveal" data-delay="3" style="max-width:720px">
+          <div class="hero-stat"><strong>FIPS 205 / 204</strong><span>SLH-DSA 与 ML-DSA</span></div>
+          <div class="hero-stat"><strong>2/3 权益</strong><span>最终性法定人数</span></div>
+          <div class="hero-stat"><strong>Falcon + ML-KEM</strong><span>加密传输</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="signatures">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">签名方案</span>
+          <h2 class="section-title">选择与价值相匹配的安全层级。</h2>
+          <p class="section-lead">SLH-DSA 与 ML-DSA 使用 64 字节无状态地址。节点每笔交易验证一个签名；密钥生成与签名是钱包侧的开销。</p>
+        </div>
+        <div class="bench-wrap reveal">
+          <table class="bench-table">
+            <thead>
+              <tr><th>方案</th><th>标准</th><th>角色</th><th>交易大小</th><th>验证</th><th>TPS @16 MiB</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SLH-DSA-SHA2-256s</td>
+                <td><span class="chip">FIPS 205</span></td>
+                <td>关键 / 财库</td>
+                <td class="num">29,971 B</td>
+                <td class="num">1.5 ms</td>
+                <td class="num">~9.3</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-44 <span class="chip">默认</span></td>
+                <td><span class="chip">FIPS 204</span></td>
+                <td>日常转账</td>
+                <td class="num">3,847 B</td>
+                <td class="num best">0.3 ms</td>
+                <td class="num best">~72</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-65</td>
+                <td><span class="chip">FIPS 204</span></td>
+                <td>更高裕度</td>
+                <td class="num">5,376 B</td>
+                <td class="num">0.3 ms</td>
+                <td class="num">~52</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-87</td>
+                <td><span class="chip">FIPS 204</span></td>
+                <td>最大裕度</td>
+                <td class="num">7,334 B</td>
+                <td class="num">0.5 ms</td>
+                <td class="num">~38</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:24px">
+          <div class="card teal reveal">
+            <div class="feature-icon"><svg><use href="#i-atom"/></svg></div>
+            <h3>无状态签名</h3>
+            <p>SLH-DSA 与 ML-DSA 不消耗一次性密钥，因此地址在花费后不会改变。ML-DSA 备份需要公钥，因为仅凭私钥无法推导出公钥。</p>
+          </div>
+          <div class="card teal reveal" data-delay="1">
+            <div class="feature-icon"><svg><use href="#i-key"/></svg></div>
+            <h3>绑定链的签名</h3>
+            <p>出块者区块头、证明、交易和质押载荷都绑定到由创世区块推导出的链 ID，防止跨网络重放。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consensus">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">共识</span>
+          <h2 class="section-title">从提议到最终确定。</h2>
+          <p class="section-lead">QSC 使用确定性权益证明和链上验证者注册表。一旦三分之二的已质押权益对该区块进行证明，该区块即最终确定。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg><use href="#i-vote"/></svg></div>
+            <span class="tag">步骤 01</span>
+            <h3>提议</h3>
+            <p>按权益加权的出块者从父区块的验证者集合中确定性选出。签名的区块头承诺链 ID、高度与父哈希。</p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <div class="icon"><svg><use href="#i-network"/></svg></div>
+            <span class="tag">步骤 02</span>
+            <h3>证明</h3>
+            <p>验证者签署 <code>QSC-FINALITY-VOTE-V1</code> ，内容包含高度与区块头哈希。超过本地链尖 100 个区块的投票将被忽略；重复投票在验证前丢弃。</p>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <div class="icon"><svg><use href="#i-shield"/></svg></div>
+            <span class="tag">步骤 03</span>
+            <h3>最终确定</h3>
+            <p>达到三分之二权益法定人数后，证书将被持久化。重组无法回滚到已最终确定的高度，双重签名的密钥会立即被排除。</p>
+          </article>
+        </div>
+        <div class="bench-wrap reveal" style="margin-top:26px">
+          <table class="bench-table">
+            <thead><tr><th>参数</th><th>数值</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>最低质押</td><td class="num best">10,000 QSC</td><td>出块并计入法定人数的必要条件</td></tr>
+              <tr><td>最终性法定人数</td><td class="num">三分之二权益</td><td>从被投票区块的状态根读取</td></tr>
+              <tr><td>解绑期</td><td class="num">14 天</td><td>60 秒目标下 20,160 个区块</td></tr>
+              <tr><td>双重签名惩罚</td><td class="num">100%</td><td>罚没已质押与解绑中的权益</td></tr>
+              <tr><td>证明者份额</td><td class="num">20%</td><td>按权益分配；出块者获得其余部分及手续费</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container split wide-left">
+        <div class="reveal">
+          <span class="eyebrow">架构</span>
+          <h2 class="section-title">小而清晰的包，单向依赖。</h2>
+          <p class="section-lead">
+            节点正从单一核心包演进为具有强制依赖规则的十个层。导入图已经是无环的，因此只需移动文件即可划清边界，而不是拆解循环依赖。
+          </p>
+          <ul class="check-list">
+            <li><svg><use href="#i-check"/></svg><span><b>0 个循环依赖簇</b> 覆盖 152 个模块，由 <code>tests/test_architecture.py</code>.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>加密与 protobuf 是叶子层</b> ——它们不从应用层导入任何内容。</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>共识变更始终保持门槛控制</b> ——升级有名称、按高度激活，若调度错误会明确失败。</span></li>
+          </ul>
+          <div class="callout">
+            <svg><use href="#i-layers"/></svg>
+            <p><b>存储、领域与共识相互分离。</b> 交易验证不再需要运行中的数据库，这使测试套件更快，节点也更易理解。</p>
+          </div>
+        </div>
+        <div class="stack-panel reveal" data-delay="1">
+          <div class="stack-row"><span class="layer">app</span><span class="desc">组合根 — 节点、出块者、CLI、仪表盘、钱包守护进程</span></div>
+          <div class="stack-row"><span class="layer">rpc</span><span class="desc">gRPC 服务与代理，protobuf ↔ 用例</span></div>
+          <div class="stack-row"><span class="layer">query</span><span class="desc">面向 API 的读模型（地址、交易、区块、代币视图）</span></div>
+          <div class="stack-row"><span class="layer">net</span><span class="desc">P2P 协议、握手、同步、紧凑区块、对等节点评分</span></div>
+          <div class="stack-row"><span class="layer">mempool</span><span class="desc">交易池与准入策略</span></div>
+          <div class="stack-row"><span class="layer">共识</span><span class="desc">链、验证、分叉选择、PoS、最终性、身份</span></div>
+          <div class="stack-row"><span class="layer">storage</span><span class="desc">LevelDB、主链索引、仓储、迁移、快照</span></div>
+          <div class="stack-row"><span class="layer">domain</span><span class="desc">区块、区块头、交易、地址状态</span></div>
+          <div class="stack-row"><span class="layer">foundation</span><span class="desc">日志、错误、时钟、配置模式与加载器</span></div>
+          <div class="stack-row leaf"><span class="layer">leaves</span><span class="desc">加密、生成的 protobuf 存根、网络数据</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="p2p">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">网络</span>
+          <h2 class="section-title">加密点对点传输，默认强制启用。</h2>
+          <p class="section-lead">每个节点持有长期的 Falcon-1024 身份，并为每个连接协商临时 ML-KEM-1024 密钥。数据帧使用 AES-256-GCM 加密。</p>
+        </div>
+        <div class="split">
+          <div class="reveal">
+            <div class="grid-2">
+              <div class="mini-stat"><div class="value">Falcon-1024</div><div class="label">长期节点身份</div></div>
+              <div class="mini-stat"><div class="value">ML-KEM-1024</div><div class="label">临时密钥封装</div></div>
+              <div class="mini-stat"><div class="value">HKDF-SHA256</div><div class="label">定向密钥派生</div></div>
+              <div class="mini-stat"><div class="value">AES-256-GCM</div><div class="label">认证数据帧</div></div>
+            </div>
+            <p class="section-lead" style="margin-top:24px;font-size:0.92rem">
+              nonce 较小的一方作为客户端；响应方将共享密钥封装到客户端的 ML-KEM 密钥。未协商后量子传输的对等节点将被断开，除非显式启用回退。
+            </p>
+          </div>
+          <div class="stack-panel reveal" data-delay="1">
+            <div class="stack-row"><span class="layer">1 · 问候</span><span class="desc">PQH：Falcon 公钥、新的 ML-KEM 密钥、16 字节 nonce、签名</span></div>
+            <div class="stack-row"><span class="layer">2 · 确认</span><span class="desc">PQHA：响应方封装共享密钥并签署转录</span></div>
+            <div class="stack-row"><span class="layer">3 · 派生</span><span class="desc">HKDF-SHA256 派生两个方向的 AES-256-GCM 密钥</span></div>
+            <div class="stack-row"><span class="layer">4 · 加密</span><span class="desc">之后每个 P2P 数据帧都加密并认证</span></div>
+            <div class="bench-wrap" style="margin-top:14px;border:0">
+              <table class="bench-table">
+                <tbody>
+                  <tr><td>p2p_pq_enabled</td><td class="num best">true</td></tr>
+                  <tr><td>p2p_pq_required</td><td class="num best">true</td></tr>
+                  <tr><td>p2p_pq_handshake_timeout</td><td class="num">2.0 s</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fees">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">费用市场</span>
+          <h2 class="section-title">正确为后量子大小定价的费用。</h2>
+          <p class="section-lead">QSC 在区块头中承诺按字节计算的简化版 EIP-1559 基础费用。创世时为零，因此在小区块阶段保持免费，直到需求出现；所有费用归出块者。</p>
+        </div>
+        <div class="stack-panel reveal" data-delay="1">
+          <div class="stack-row"><span class="layer">目标</span><span class="desc">区块大小上限（8–16 MiB）的一半</span></div>
+          <div class="stack-row"><span class="layer">调整</span><span class="desc">下一基础费用按与目标距离的 1/8 调整</span></div>
+          <div class="stack-row"><span class="layer">有效性</span><span class="desc">手续费 ≥ 基础费用 × 交易大小（含签名）</span></div>
+          <div class="stack-row"><span class="layer">钱包</span><span class="desc">钱包守护进程在签名前自动提高费用</span></div>
+          <div class="stack-row"><span class="layer">上限</span><span class="desc">base_fee_max = 10⁹ shor/字节（共识配置）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">基准测试</span>
+          <h2 class="section-title">实测，而非营销。</h2>
+          <p class="section-lead">在 Apple 芯片上的示例运行（<code>tools/benchmark.py</code>）。TPS 由 60 秒出块时间下的区块字节预算推导；对每种方案，验证速度都远高于字节上限。</p>
+        </div>
+        <div class="bench-wrap reveal">
+          <table class="bench-table">
+            <thead>
+              <tr><th>方案</th><th>交易大小</th><th>验证</th><th>TPS @8 MiB</th><th>TPS @16 MiB</th><th>签名</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ML-DSA-44 <span class="chip">默认</span></td><td class="num">3,847 B</td><td class="num best">0.3 ms</td><td class="num">~36</td><td class="num best">~72</td><td class="num">2,420 B</td></tr>
+              <tr><td>ML-DSA-65</td><td class="num">5,376 B</td><td class="num">0.3 ms</td><td class="num">~26</td><td class="num">~52</td><td class="num">3,309 B</td></tr>
+              <tr><td>ML-DSA-87</td><td class="num">7,334 B</td><td class="num">0.5 ms</td><td class="num">~19</td><td class="num">~38</td><td class="num">4,627 B</td></tr>
+              <tr><td>SLH-DSA-SHA2-256s</td><td class="num">29,971 B</td><td class="num">1.5 ms</td><td class="num">~4.7</td><td class="num">~9.3</td><td class="num">29,792 B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-lead reveal" style="margin-top:18px;font-size:0.85rem;color:var(--muted-2)">
+          要提高吞吐量，应提高区块大小上限，而不是降低签名安全性。使用以下命令复现： <code>PYTHONPATH=src python tools/benchmark.py</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">快速开始</span>
+          <h2 class="section-title">在本地运行 QSC。</h2>
+          <p class="section-lead">在 macOS、Linux 和 Windows 上推荐使用 Docker。首次 <code>up</code> 会创建 <code>.env</code> （从示例文件），并等待 gRPC 健康检查。</p>
+          <div class="bench-wrap" style="margin-top:24px">
+            <table class="bench-table">
+              <thead><tr><th>端点</th><th>端口</th></tr></thead>
+              <tbody>
+                <tr><td>P2P</td><td class="num">19001</td></tr>
+                <tr><td>公共 gRPC</td><td class="num">19009</td></tr>
+                <tr><td>Prometheus 指标</td><td class="num">9101</td></tr>
+                <tr><td>只读仪表盘</td><td class="num">8080</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="code-card reveal" data-delay="1">
+          <div class="code-head">
+            <span class="title">终端 — 构建与运行</span>
+            <button class="copy-btn" type="button">复制</button>
+          </div>
+          <pre><span class="tok-com"># 从源码安装</span>
+git clone https://github.com/qsc-fdn/QSC-Node.git
+cd QSC-Node
+pip install -e .
+
+<span class="tok-com"># Docker：构建、启动、健康检查</span>
+<span class="tok-cmd">qsc-deploy up</span>
+<span class="tok-cmd">qsc-deploy status</span>
+<span class="tok-cmd">qsc-deploy logs</span>
+
+<span class="tok-com"># 改用原生进程</span>
+<span class="tok-cmd">./start.sh</span>
+<span class="tok-cmd">QSC_NETWORK=testnet ./start.sh</span>
+
+<span class="tok-com"># 钱包与 API</span>
+<span class="tok-cmd">qsc-cli --help</span>
+<span class="tok-cmd">qsc-walletd</span>
+<span class="tok-cmd">qsc-dashboard --rpc-port 19009 --port 8080</span></pre>
+        </div>
+      </div>
+      <div class="container" style="margin-top:26px">
+        <div class="callout reveal">
+          <svg><use href="#i-book"/></svg>
+          <p><b>阅读完整文档。</b> 配置、部署、共识规则和 API 参考位于仓库的 <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs 目录</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>深入了解协议。</h2>
+            <p>查阅设计文档、在你的硬件上运行基准测试，或在 GitHub 上提交 issue。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> QSC 节点</a>
+            <a class="btn btn-ghost" href="contact.html">联系基金会 <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="../assets/img/logo.svg" alt="">
+            <span class="brand-name"><strong>QSC</strong><span>量子安全币</span></span>
+          </a>
+          <p>一条由后量子签名和权益证明共识保障安全的抗量子 Layer 1 区块链。</p>
+          <div class="footer-social">
+            <a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener" aria-label="GitHub 上的 QSC 节点"><svg><use href="#i-github"/></svg></a>
+            <a href="https://github.com/qsc-fdn/White-Paper" target="_blank" rel="noopener" aria-label="QSC 白皮书"><svg><use href="#i-book"/></svg></a>
+            <a href="mailto:qsc.fdn@gmail.com" aria-label="发送邮件给 QSC 基金会"><svg><use href="#i-mail"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>协议</h4>
+          <ul>
+            <li><a href="technology.html#signatures">签名层级</a></li>
+            <li><a href="technology.html#consensus">共识</a></li>
+            <li><a href="technology.html#benchmarks">基准测试</a></li>
+            <li><a href="index.html#tokenomics">代币经济</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>开发者</h4>
+          <ul>
+            <li><a href="technology.html#quickstart">快速开始</a></li>
+            <li><a href="technology.html#architecture">架构</a></li>
+            <li><a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">QSC 节点</a></li>
+            <li><a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener">文档</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>基金会</h4>
+          <ul>
+            <li><a href="about.html">关于 QSC</a></li>
+            <li><a href="contact.html">联系</a></li>
+            <li><a href="https://github.com/qsc-fdn/White-Paper" target="_blank" rel="noopener">白皮书</a></li>
+            <li><a href="index.html#roadmap">路线图</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> QSC 基金会。QSC 是 QRL 节点的分叉。</p>
+        <p>量子安全币 · 香港</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

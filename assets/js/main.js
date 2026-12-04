@@ -1,5 +1,6 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav-links');
@@ -59,12 +60,12 @@
       try {
         await navigator.clipboard.writeText(text);
         const original = btn.textContent;
-        btn.textContent = 'Copied';
+        btn.textContent = isZh ? '已复制' : 'Copied';
         setTimeout(() => {
           btn.textContent = original;
         }, 1600);
       } catch (err) {
-        btn.textContent = 'Copy failed';
+        btn.textContent = isZh ? '复制失败' : 'Copy failed';
       }
     });
   });
@@ -114,7 +115,9 @@
       event.preventDefault();
       const status = form.querySelector('[data-form-status]');
       if (status) {
-        status.textContent = 'Thanks. This demo form is not yet connected to a mail service.';
+        status.textContent = isZh
+          ? '谢谢。此演示表单尚未连接邮件服务。'
+          : 'Thanks. This demo form is not yet connected to a mail service.';
         status.style.color = 'var(--teal)';
       }
       form.reset();
