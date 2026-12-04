@@ -322,6 +322,64 @@
       </div>
     </section>
 
+    <section class="section section-tight" id="run">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Run it</span>
+          <h2 class="section-title">Choose your role.</h2>
+          <p class="section-lead">The same QSC node binary supports three participation modes. Only the staking role needs a bond and a proposer key.</p>
+        </div>
+        <div class="run-stack">
+          <article class="code-card reveal">
+            <div class="code-head">
+              <span class="title">1 · Normal node</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><span class="tok-com"># mainnet full node: sync, verify, relay</span>
+<span class="tok-cmd">qsc-node</span> --qrldir ~/.qsc
+
+<span class="tok-com"># or run it with Docker</span>
+<span class="tok-cmd">qsc-deploy</span> up</pre>
+            <p class="run-note">Permissionless. No stake and no block rewards.</p>
+          </article>
+          <article class="code-card reveal" data-delay="1">
+            <div class="code-head">
+              <span class="title">2 · Staking validator</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><span class="tok-com"># 1) bond 10,000 QSC</span>
+<span class="tok-cmd">qsc-cli</span> tx_stake --src Q&lt;address&gt; --amount 10000 --fee 0.000001
+
+<span class="tok-com"># 2) ~/.qsc/config.yml</span>
+pos_enabled: true
+pos_validators:
+  - key_id: validator-0
+    address: "Q..."
+    public_key: "&lt;hex&gt;"
+    algorithm: ml_dsa_44
+pos_proposer_id: validator-0
+pos_proposer_key: /etc/qsc/pos-proposer.json
+
+<span class="tok-com"># 3) start the proposer</span>
+<span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;address&gt;</pre>
+            <p class="run-note">Requires a 10,000 QSC bond and a proposer key. Earns the proposer and attester share.</p>
+          </article>
+          <article class="code-card reveal" data-delay="2">
+            <div class="code-head">
+              <span class="title">3 · Green mining node (no stake)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><span class="tok-com"># green, CPU-friendly full node without staking</span>
+<span class="tok-cmd">qsc-node</span> --qrldir ~/.qsc-green
+
+<span class="tok-com"># testnet variant</span>
+<span class="tok-cmd">qsc-node</span> --network-type testnet --qrldir ~/.qsc-green-testnet</pre>
+            <p class="run-note">Runs and verifies without a bond. To produce blocks and earn, use the staking validator.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="consensus">
       <div class="container split wide-left">
         <div class="reveal">
@@ -363,20 +421,21 @@
         <div class="bench-wrap reveal">
           <table class="bench-table">
             <thead>
-              <tr><th>Feature</th><th>QSC</th><th>QRL</th><th>Bitcoin / Ethereum</th></tr>
+              <tr><th>Feature</th><th>QSC</th><th>QRL 2.0</th><th>Bitcoin / Ethereum</th></tr>
             </thead>
             <tbody>
-              <tr><td>Signatures</td><td class="best">Stateless SLH-DSA / ML-DSA</td><td>Stateful XMSS / OTS</td><td>ECDSA — not quantum-safe</td></tr>
-              <tr><td>Key management</td><td class="best">64-byte stateless address; no OTS index</td><td>One-time-key tree with a finite budget</td><td>Single key; no post-quantum migration path</td></tr>
-              <tr><td>Consensus</td><td class="best">Deterministic PoS + 2/3 finality</td><td>Proof-of-Work</td><td>PoW (BTC) / PoS (ETH)</td></tr>
-              <tr><td>Finality</td><td class="best">Explicit, stake-weighted 2/3 quorum</td><td>Probabilistic</td><td>Probabilistic (BTC) / epoch finality (ETH)</td></tr>
-              <tr><td>Node operation</td><td class="best">Permissionless; no stake to run a node</td><td>Permissionless PoW mining</td><td>Permissionless; mining/staking rules vary</td></tr>
-              <tr><td>Energy</td><td class="best">CPU-friendly PoS; no ASIC race</td><td>PoW mining</td><td>PoW (BTC) / PoS (ETH)</td></tr>
-              <tr><td>P2P transport</td><td class="best">Falcon-1024 + ML-KEM-1024, required</td><td>Classical</td><td>Classical</td></tr>
+              <tr><td>Signatures</td><td class="best">Stateless SLH-DSA + ML-DSA (tiered)</td><td>ML-DSA (FIPS 204)</td><td>ECDSA — not quantum-safe</td></tr>
+              <tr><td>Key management</td><td class="best">64-byte stateless address; no OTS index</td><td>EVM-style accounts + ML-DSA</td><td>Single ECDSA key</td></tr>
+              <tr><td>Consensus</td><td class="best">Deterministic PoS + 2/3 finality</td><td>PoS (128-slot epochs)</td><td>PoW (BTC) / PoS (ETH)</td></tr>
+              <tr><td>Finality</td><td class="best">Explicit 2/3, per block</td><td>Epoch finality (~4–6 h)</td><td>Probabilistic (BTC) / epoch finality (ETH)</td></tr>
+              <tr><td>Smart contracts</td><td class="best">No EVM; focused on secure value transfer</td><td>EVM-derived ZVM + Hyperion Solidity</td><td>Limited scripting (BTC) / EVM (ETH)</td></tr>
+              <tr><td>Node operation</td><td class="best">Permissionless node; 10,000 QSC to validate</td><td>PoS validator / beacon node</td><td>Full node; mining/staking rules vary</td></tr>
+              <tr><td>Energy</td><td class="best">CPU-friendly PoS; no ASIC race</td><td>PoS</td><td>PoW (BTC) / PoS (ETH)</td></tr>
+              <tr><td>Quantum-safe transport</td><td class="best">Falcon-1024 + ML-KEM-1024, required</td><td>Not publicly documented</td><td>Classical</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="section-lead reveal" style="margin-top:16px;font-size:0.82rem;color:var(--muted-2)">High-level comparison of public protocol designs; QRL uses stateful XMSS and Proof-of-Work. This table is not a performance benchmark.</p>
+        <p class="section-lead reveal" style="margin-top:16px;font-size:0.82rem;color:var(--muted-2)">High-level comparison of public protocol designs; QRL 2.0 (Project Zond) details come from its public testnet documentation. “Not publicly documented” means no public statement was found, not that the feature is absent. This table is not a performance benchmark.</p>
       </div>
     </section>
 
@@ -525,8 +584,8 @@ pip install -e .
 <span class="tok-cmd">qsc-deploy status</span>
 
 <span class="tok-com"># create a post-quantum wallet</span>
-<span class="tok-cmd">qsc-cli wallet-gen</span>
-<span class="tok-cmd">qsc-cli wallet-ls</span></pre>
+<span class="tok-cmd">qsc-cli wallet_gen</span>
+<span class="tok-cmd">qsc-cli wallet_ls</span></pre>
         </div>
       </div>
     </section>

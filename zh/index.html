@@ -315,6 +315,64 @@
       </div>
     </section>
 
+    <section class="section section-tight" id="run">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">运行</span>
+          <h2 class="section-title">选择你的角色。</h2>
+          <p class="section-lead">同一个 QSC 节点程序支持三种参与方式。只有质押验证者角色需要质押和出块密钥。</p>
+        </div>
+        <div class="run-stack">
+          <article class="code-card reveal">
+            <div class="code-head">
+              <span class="title">1 · 普通节点</span>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+            <pre><span class="tok-com"># 主网完整节点：同步、验证、转发</span>
+<span class="tok-cmd">qsc-node</span> --qrldir ~/.qsc
+
+<span class="tok-com"># 或使用 Docker</span>
+<span class="tok-cmd">qsc-deploy</span> up</pre>
+            <p class="run-note">无需许可。无需质押，也没有出块奖励。</p>
+          </article>
+          <article class="code-card reveal" data-delay="1">
+            <div class="code-head">
+              <span class="title">2 · 质押验证者</span>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+            <pre><span class="tok-com"># 1) 质押 10,000 QSC</span>
+<span class="tok-cmd">qsc-cli</span> tx_stake --src Q&lt;address&gt; --amount 10000 --fee 0.000001
+
+<span class="tok-com"># 2) ~/.qsc/config.yml</span>
+pos_enabled: true
+pos_validators:
+  - key_id: validator-0
+    address: "Q..."
+    public_key: "&lt;hex&gt;"
+    algorithm: ml_dsa_44
+pos_proposer_id: validator-0
+pos_proposer_key: /etc/qsc/pos-proposer.json
+
+<span class="tok-com"># 3) 启动出块节点</span>
+<span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;address&gt;</pre>
+            <p class="run-note">需要 10,000 QSC 质押和出块密钥。可获得出块者与证明者份额。</p>
+          </article>
+          <article class="code-card reveal" data-delay="2">
+            <div class="code-head">
+              <span class="title">3 · 绿色挖矿节点（无需质押）</span>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+            <pre><span class="tok-com"># 绿色、CPU 友好的完整节点，无需质押</span>
+<span class="tok-cmd">qsc-node</span> --qrldir ~/.qsc-green
+
+<span class="tok-com"># 测试网版本</span>
+<span class="tok-cmd">qsc-node</span> --network-type testnet --qrldir ~/.qsc-green-testnet</pre>
+            <p class="run-note">无需质押即可运行和验证。若要出块并获得奖励，请使用质押验证者。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="consensus">
       <div class="container split wide-left">
         <div class="reveal">
@@ -354,20 +412,21 @@
         <div class="bench-wrap reveal">
           <table class="bench-table">
             <thead>
-              <tr><th>特性</th><th>QSC</th><th>QRL</th><th>比特币 / 以太坊</th></tr>
+              <tr><th>特性</th><th>QSC</th><th>QRL 2.0</th><th>比特币 / 以太坊</th></tr>
             </thead>
             <tbody>
-              <tr><td>签名</td><td class="best">无状态 SLH-DSA / ML-DSA</td><td>有状态 XMSS / OTS</td><td>ECDSA——非量子安全</td></tr>
-              <tr><td>密钥管理</td><td class="best">64 字节无状态地址；无 OTS 索引</td><td>一次性密钥树，预算有限</td><td>单一密钥；无后量子迁移路径</td></tr>
-              <tr><td>共识</td><td class="best">确定性 PoS + 2/3 最终性</td><td>工作量证明</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
-              <tr><td>最终性</td><td class="best">明确的 2/3 权益最终性</td><td>概率性</td><td>概率性（BTC）/ 纪元最终性（ETH）</td></tr>
-              <tr><td>节点运行</td><td class="best">无许可；无需质押即可运行节点</td><td>无许可 PoW 挖矿</td><td>无许可；挖矿/质押规则各异</td></tr>
-              <tr><td>能源</td><td class="best">CPU 友好 PoS；无 ASIC 竞赛</td><td>PoW 挖矿</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
-              <tr><td>P2P 传输</td><td class="best">Falcon-1024 + ML-KEM-1024，强制启用</td><td>传统传输</td><td>传统传输</td></tr>
+              <tr><td>签名</td><td class="best">无状态 SLH-DSA + ML-DSA（分层）</td><td>ML-DSA（FIPS 204）</td><td>ECDSA——非量子安全</td></tr>
+              <tr><td>密钥管理</td><td class="best">64 字节无状态地址；无 OTS 索引</td><td>EVM 风格账户 + ML-DSA</td><td>单一 ECDSA 密钥</td></tr>
+              <tr><td>共识</td><td class="best">确定性 PoS + 2/3 最终性</td><td>PoS（128 槽位/纪元）</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
+              <tr><td>最终性</td><td class="best">明确的 2/3 最终性，逐块确认</td><td>纪元最终性（约 4–6 小时）</td><td>概率性（BTC）/ 纪元最终性（ETH）</td></tr>
+              <tr><td>智能合约</td><td class="best">无 EVM；专注于安全价值转移</td><td>EVM 衍生 ZVM + Hyperion Solidity</td><td>有限脚本（BTC）/ EVM（ETH）</td></tr>
+              <tr><td>节点运行</td><td class="best">无许可节点；10,000 QSC 可验证</td><td>PoS 验证者 / 信标节点</td><td>完整节点；挖矿/质押规则各异</td></tr>
+              <tr><td>能源</td><td class="best">CPU 友好 PoS；无 ASIC 竞赛</td><td>PoS</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
+              <tr><td>量子安全传输</td><td class="best">Falcon-1024 + ML-KEM-1024，强制启用</td><td>公开文档未说明</td><td>传统传输</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="section-lead reveal" style="margin-top:16px;font-size:0.82rem;color:var(--muted-2)">基于公开协议设计的高层对比；QRL 使用有状态 XMSS 与工作量证明。本表不是性能基准。</p>
+        <p class="section-lead reveal" style="margin-top:16px;font-size:0.82rem;color:var(--muted-2)">基于公开协议设计的高层对比；QRL 2.0（Project Zond）信息来自其公开测试网文档。“公开文档未说明”表示未找到公开说明，并不代表该功能不存在。本表不是性能基准。</p>
       </div>
     </section>
 
@@ -516,8 +575,8 @@ pip install -e .
 <span class="tok-cmd">qsc-deploy status</span>
 
 <span class="tok-com"># 创建后量子钱包</span>
-<span class="tok-cmd">qsc-cli wallet-gen</span>
-<span class="tok-cmd">qsc-cli wallet-ls</span></pre>
+<span class="tok-cmd">qsc-cli wallet_gen</span>
+<span class="tok-cmd">qsc-cli wallet_ls</span></pre>
         </div>
       </div>
     </section>

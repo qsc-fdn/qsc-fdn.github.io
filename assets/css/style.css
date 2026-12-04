@@ -1327,6 +1327,22 @@ h4 {
 .code-card .tok-str { color: var(--gold); }
 .code-card .tok-com { color: var(--muted-2); }
 
+.run-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.run-note {
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.run-stack .code-card pre {
+  font-size: 0.8rem;
+}
+
 .bench-table {
   width: 100%;
   border-collapse: collapse;
