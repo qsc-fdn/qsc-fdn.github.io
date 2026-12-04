@@ -209,6 +209,7 @@
             <li><svg><use href="#i-check"/></svg><span><b>0 个循环依赖簇</b> 覆盖 152 个模块，由 <code>tests/test_architecture.py</code>.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>加密与 protobuf 是叶子层</b> ——它们不从应用层导入任何内容。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>共识变更始终保持门槛控制</b> ——升级有名称、按高度激活，若调度错误会明确失败。</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>创世数据属于发布数据。</b> 节点为所选网络加载随发布包提供的创世文件；数据目录中被修改的 <code>genesis.yml</code> 会被拒绝。</span></li>
           </ul>
           <div class="callout">
             <svg><use href="#i-layers"/></svg>

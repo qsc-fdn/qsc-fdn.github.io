@@ -212,6 +212,7 @@
             <li><svg><use href="#i-check"/></svg><span><b>0 circular dependency clusters</b> across 152 modules, enforced by <code>tests/test_architecture.py</code>.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Crypto and protobuf are leaves</b> — they import nothing from the application layer.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Consensus changes stay gated</b> — upgrades are named, height-activated and fail loudly if mis-scheduled.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Genesis data is release data.</b> The node loads the packaged genesis for the selected network; a modified <code>genesis.yml</code> in the data directory is rejected.</span></li>
           </ul>
           <div class="callout">
             <svg><use href="#i-layers"/></svg>
