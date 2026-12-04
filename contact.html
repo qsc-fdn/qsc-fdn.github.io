@@ -1,106 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="./commonStyle.css">
-    <link rel="stylesheet" href="style.css">
-
-    <script src="https://kit.fontawesome.com/aa7454d09f.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — QSC | Quantum Safe Coin Foundation</title>
+  <meta name="description" content="Contact the QSC Foundation in Hong Kong for partnerships, integrations, node operations and press.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div id="logo">
-            <a href="./index.html">
-                <img src="./img/logo-white.png" alt="">
-                </a>
-        </div>
-        <ul class="nav" id="nav">
-            <ul class="navLogo">
-                <a href="./index.html">
-                    <img src="./img/logo-white.png" alt="">
-                </a>
-            </ul>
-            <li class="nav-link"><a href="./index.html">Home</a></li>
-            <li class="nav-link"><a href="./aboutus.html">About Us</a></li>
-            <li class="nav-link"><a href="./contact.html">Contact</a></li>
-            <li class="sociallinkContainer">
-                <img class="sociallink" src="./img/fabook-icon-white.svg" alt="">
-                <img class="sociallink" src="./img/twitter-icon-white.svg" alt="">
-                <img class="sociallink" src="./img/inkedin-icon-white.svg" alt="">
-                <img class="sociallink" src="./img/whatsapp-icon-white.svg" alt="">
-            </li>
-        </ul>
-        <div id="barContainer">
-            <i id="bar" class="fa-solid fa-bars"></i>
-        </div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Contact form -->
-    <section class="gridSection contactSection">
-        <div class="contactformContainer">
-            <h1 class="sectionHeader">Get in touch</h1>
-            <form action="#" class="contactForm">
-                <div>
-                    <input type="text" name="" id="" placeholder="full name" class="contactInput">
-                    <input type="text" name="" id="" placeholder="Email" class="contactInput">
-                </div>                               
-                <textarea name="" id="" cols="30" rows="5" placeholder="Message" class="contactInput"></textarea>
-                <button type="submit" class="btn primaryBtn contactBtn">Submit</button>
-            </form>
-        </div>
-        <div class="sectionPic bouncepic contactPic" id="sectionPic">
-            <img src="./img/contact-img.png" alt="">
-        </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v4.2M10.5 13l-4 3.2M13.5 13l4 3.2"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14h2"/><path d="M17 6V4.5A1.5 1.5 0 0 0 15.5 3H6"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.9 5.3.9 11.6c0 4.9 3.2 9.1 7.6 10.5.6.1.8-.2.8-.5v-2c-3.1.7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5 4.4-1.4 7.6-5.6 7.6-10.5C23.1 5.3 18.3.5 12 .5Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M8 7h8M8 10.5h6"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9M17 17l2-2M14 14l2-2"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 4 5.7 2.5 2.5 0 0 1 6.5 3Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="18" r="1.4"/></symbol>
+      <symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="m8 11 2-5h4l2 5M9 16l2 2 4-4"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.6"/><rect x="4" y="14" width="16" height="6" rx="1.6"/><path d="M7.5 7h.01M7.5 17h.01"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.2-1.3-2.2-3.2-2.7"/><ellipse cx="15" cy="11" rx="6" ry="3"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="QSC home">
+        <img src="assets/img/logo.svg" alt="">
+        <span class="brand-name"><strong>QSC</strong><span>Quantum Safe Coin</span></span>
+      </a>
+      <ul class="nav-links" id="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">
+          <svg><use href="#i-github"/></svg> GitHub
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb reveal"><a href="index.html">Home</a> / <span>Contact</span></div>
+        <h1 class="reveal" data-delay="1">Talk to the <span class="gradient-text">QSC Foundation</span>.</h1>
+        <p class="lead reveal" data-delay="2">
+          Partnerships, integrations, node operations and press enquiries. We read every
+          message and aim to reply within two business days.
+        </p>
+      </div>
     </section>
 
-    <h1 class="addressHeader">Find us Quickly</h1>
-    <div class="address">
-        <div class="eachAddress">
-            <h1>Hong Kong</h1>
-            <p>Phone: (852) 2940 9146</p>
-            <p>Address: Address 2/F, Building 10W, Science Park West Avenue, Shatin, NT, Hong Kong</p>
-            <p>Email: qsc.fdn@gmail.com</p>
+    <section class="section section-tight">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <h2 class="section-title" style="font-size:1.7rem">Get in touch</h2>
+          <p class="section-lead" style="font-size:0.96rem">The foundation is based in Hong Kong Science Park. For technical issues, opening a GitHub issue is usually the fastest route.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="icon"><svg><use href="#i-mail"/></svg></div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:qsc.fdn@gmail.com">qsc.fdn@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon"><svg><use href="#i-phone"/></svg></div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:+85229409146">(852) 2940 9146</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon"><svg><use href="#i-pin"/></svg></div>
+              <div>
+                <h4>Address</h4>
+                <p>2/F, Building 10W, Science Park West Avenue,<br>Shatin, NT, Hong Kong</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon"><svg><use href="#i-github"/></svg></div>
+              <div>
+                <h4>Developers</h4>
+                <a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">github.com/qsc-fdn/QSC-Node</a>
+              </div>
+            </div>
+          </div>
         </div>
 
-      
+        <div class="form-card reveal" data-delay="1">
+          <form data-contact-form novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Partnership, integration, press…">
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us what you have in mind." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%">
+              Send message <svg><use href="#i-arrow"/></svg>
+            </button>
+            <p class="form-note" data-form-status>This form is a static demo and is not yet connected to a mail service. For now, please email <a href="mailto:qsc.fdn@gmail.com" style="color:var(--gold)">qsc.fdn@gmail.com</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Prefer to build first?</h2>
+            <p>Clone the node, run the test suite, and see the consensus rules for yourself.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="technology.html#quickstart"><svg><use href="#i-terminal"/></svg> Quick start</a>
+            <a class="btn btn-ghost" href="https://github.com/qsc-fdn/White-Paper" target="_blank" rel="noopener">White paper <svg><use href="#i-arrow-ur"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo.svg" alt="">
+            <span class="brand-name"><strong>QSC</strong><span>Quantum Safe Coin</span></span>
+          </a>
+          <p>A quantum-resistant Layer 1 blockchain secured by post-quantum signatures and proof-of-stake consensus.</p>
+          <div class="footer-social">
+            <a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener" aria-label="QSC Node on GitHub"><svg><use href="#i-github"/></svg></a>
+            <a href="https://github.com/qsc-fdn/White-Paper" target="_blank" rel="noopener" aria-label="QSC white paper"><svg><use href="#i-book"/></svg></a>
+            <a href="mailto:qsc.fdn@gmail.com" aria-label="Email the QSC Foundation"><svg><use href="#i-mail"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Protocol</h4>
+          <ul>
+            <li><a href="technology.html#signatures">Signature tiers</a></li>
+            <li><a href="technology.html#consensus">Consensus</a></li>
+            <li><a href="technology.html#benchmarks">Benchmarks</a></li>
+            <li><a href="index.html#tokenomics">Tokenomics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="technology.html#quickstart">Quick start</a></li>
+            <li><a href="technology.html#architecture">Architecture</a></li>
+            <li><a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">QSC Node</a></li>
+            <li><a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener">Documentation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Foundation</h4>
+          <ul>
+            <li><a href="about.html">About QSC</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/qsc-fdn/White-Paper" target="_blank" rel="noopener">White paper</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> QSC Foundation. QSC is a fork of the QRL node.</p>
+        <p>Quantum Safe Coin · Hong Kong</p>
+      </div>
     </div>
+  </footer>
 
-    <!-- footer -->
-    <footer>
-        <div class="joinSection">
-            <div class="joinDesc">
-                <h1 class="sectionHeader">Join with us</h1>
-                <p class="sectionPara">
-                    Mining QSC coins with hosting your first node.
-                </p>
-            </div>
-            <button class="btn primaryBtn">JOIN NOW</button>
-        </div>
-
-        <div class="footerlinksContainer">
-            <div class="footerAboutus">
-                <img src="./img/logo-white.png" alt="">
-                <p class="darkPara">QSC Foundation
-                </p>
-                <div class="footersociallinkContainer">
-                    <img class="sociallink" src="./img/fabook-icon-white.svg" alt="">
-                    <img class="sociallink" src="./img/twitter-icon-white.svg" alt="">
-                    <img class="sociallink" src="./img/inkedin-icon-white.svg" alt="">
-                    <img class="sociallink" src="./img/whatsapp-icon-white.svg" alt="">
-                </div>
-            </div>
-
-         
-        </div>
-
-        <div class="footerCopyright">
-             <p>&copy; 2025 designed and developed by <a href="#" class="developedBy">QSC Foundation</a>.</p>
-        </div>
-    </footer>
-
-    <script src="./script.js"></script>    
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

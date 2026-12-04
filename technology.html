@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — QSC | Post-Quantum Signatures, PoS &amp; P2P</title>
+  <meta name="description" content="How QSC works: tiered post-quantum signatures, proof-of-stake finality, modular architecture, encrypted P2P transport, dynamic fees and measured performance.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v4.2M10.5 13l-4 3.2M13.5 13l4 3.2"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14h2"/><path d="M17 6V4.5A1.5 1.5 0 0 0 15.5 3H6"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.9 5.3.9 11.6c0 4.9 3.2 9.1 7.6 10.5.6.1.8-.2.8-.5v-2c-3.1.7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5 4.4-1.4 7.6-5.6 7.6-10.5C23.1 5.3 18.3.5 12 .5Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M8 7h8M8 10.5h6"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9M17 17l2-2M14 14l2-2"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 4 5.7 2.5 2.5 0 0 1 6.5 3Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="18" r="1.4"/></symbol>
+      <symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="m8 11 2-5h4l2 5M9 16l2 2 4-4"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.6"/><rect x="4" y="14" width="16" height="6" rx="1.6"/><path d="M7.5 7h.01M7.5 17h.01"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.2-1.3-2.2-3.2-2.7"/><ellipse cx="15" cy="11" rx="6" ry="3"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="QSC home">
+        <img src="assets/img/logo.svg" alt="">
+        <span class="brand-name"><strong>QSC</strong><span>Quantum Safe Coin</span></span>
+      </a>
+      <ul class="nav-links" id="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="technology.html" aria-current="page">Technology</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">
+          <svg><use href="#i-github"/></svg> GitHub
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb reveal"><a href="index.html">Home</a> / <span>Technology</span></div>
+        <h1 class="reveal" data-delay="1">The technology behind <span class="gradient-text">QSC</span>.</h1>
+        <p class="lead reveal" data-delay="2">
+          Post-quantum signatures, deterministic Proof-of-Stake and encrypted peer-to-peer
+          transport, assembled into a modular Python node you can run today.
+        </p>
+        <div class="hero-meta reveal" data-delay="3" style="max-width:720px">
+          <div class="hero-stat"><strong>FIPS 205 / 204</strong><span>SLH-DSA &amp; ML-DSA</span></div>
+          <div class="hero-stat"><strong>2/3 stake</strong><span>Finality quorum</span></div>
+          <div class="hero-stat"><strong>Falcon + ML-KEM</strong><span>Encrypted transport</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="signatures">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Signature schemes</span>
+          <h2 class="section-title">Choose the security tier that fits the value.</h2>
+          <p class="section-lead">SLH-DSA and ML-DSA use 64-byte stateless addresses. The node validates one signature per transaction; key generation and signing are wallet-side costs.</p>
+        </div>
+        <div class="bench-wrap reveal">
+          <table class="bench-table">
+            <thead>
+              <tr><th>Scheme</th><th>Standard</th><th>Role</th><th>Tx size</th><th>Validate</th><th>TPS @16 MiB</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SLH-DSA-SHA2-256s</td>
+                <td><span class="chip">FIPS 205</span></td>
+                <td>Critical / treasury</td>
+                <td class="num">29,971 B</td>
+                <td class="num">1.5 ms</td>
+                <td class="num">~9.3</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-44 <span class="chip">Default</span></td>
+                <td><span class="chip">FIPS 204</span></td>
+                <td>Daily transfers</td>
+                <td class="num">3,847 B</td>
+                <td class="num best">0.3 ms</td>
+                <td class="num best">~72</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-65</td>
+                <td><span class="chip">FIPS 204</span></td>
+                <td>Higher margin</td>
+                <td class="num">5,376 B</td>
+                <td class="num">0.3 ms</td>
+                <td class="num">~52</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-87</td>
+                <td><span class="chip">FIPS 204</span></td>
+                <td>Maximum margin</td>
+                <td class="num">7,334 B</td>
+                <td class="num">0.5 ms</td>
+                <td class="num">~38</td>
+              </tr>
+              <tr>
+                <td>XMSS-MT 20/2</td>
+                <td><span class="chip">RFC 8391</span></td>
+                <td>Stateful fallback</td>
+                <td class="num">5,176 B</td>
+                <td class="num">1.5 ms</td>
+                <td class="num">~54</td>
+              </tr>
+              <tr>
+                <td>XMSS h=10</td>
+                <td><span class="chip">RFC 8391</span></td>
+                <td>Legacy</td>
+                <td class="num">2,681 B</td>
+                <td class="num">1.9 ms</td>
+                <td class="num">~104</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:24px">
+          <div class="card teal reveal">
+            <div class="feature-icon"><svg><use href="#i-atom"/></svg></div>
+            <h3>Stateless signing</h3>
+            <p>SLH-DSA and ML-DSA do not consume one-time keys, so an address never changes after spending. ML-DSA backups need the public key because it cannot be derived from the secret key alone.</p>
+          </div>
+          <div class="card teal reveal" data-delay="1">
+            <div class="feature-icon"><svg><use href="#i-key"/></svg></div>
+            <h3>Chain-bound signatures</h3>
+            <p>Proposer headers, attestations, transactions and staking payloads are bound to a chain ID derived from the genesis block, preventing replay across networks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consensus">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Consensus</span>
+          <h2 class="section-title">From proposal to finality.</h2>
+          <p class="section-lead">QSC uses deterministic Proof-of-Stake with an on-chain validator registry. A block is final once two thirds of bonded stake has attested to it.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg><use href="#i-vote"/></svg></div>
+            <span class="tag">STEP 01</span>
+            <h3>Propose</h3>
+            <p>A stake-weighted proposer is selected deterministically from the parent block's validator set. The signed header commits to the chain ID, height and parent hash.</p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <div class="icon"><svg><use href="#i-network"/></svg></div>
+            <span class="tag">STEP 02</span>
+            <h3>Attest</h3>
+            <p>Validators sign <code>QSC-FINALITY-VOTE-V1</code> over the height and header hash. Votes more than 100 blocks ahead of the local tip are ignored; duplicates are dropped before verification.</p>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <div class="icon"><svg><use href="#i-shield"/></svg></div>
+            <span class="tag">STEP 03</span>
+            <h3>Finalize</h3>
+            <p>At a two-thirds stake quorum a certificate is persisted. Reorgs cannot roll back through a finalized height, and equivocating keys are excluded immediately.</p>
+          </article>
+        </div>
+        <div class="bench-wrap reveal" style="margin-top:26px">
+          <table class="bench-table">
+            <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Minimum stake</td><td class="num best">10,000 QSC</td><td>Required to propose and count toward quorum</td></tr>
+              <tr><td>Finality quorum</td><td class="num">2/3 of stake</td><td>Read from the voted block's state root</td></tr>
+              <tr><td>Unbonding period</td><td class="num">14 days</td><td>20,160 blocks at the 60 s target</td></tr>
+              <tr><td>Equivocation penalty</td><td class="num">100%</td><td>Bonded and unbonding stake slashed</td></tr>
+              <tr><td>Attester share</td><td class="num">20%</td><td>Split by stake; proposer earns the rest plus fees</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container split wide-left">
+        <div class="reveal">
+          <span class="eyebrow">Architecture</span>
+          <h2 class="section-title">Small packages, one-way dependencies.</h2>
+          <p class="section-lead">
+            The node is being evolved from a single core package into ten layers with
+            enforced dependency rules. The import graph is already acyclic, so boundaries
+            are reached by moving files — not by untangling cycles.
+          </p>
+          <ul class="check-list">
+            <li><svg><use href="#i-check"/></svg><span><b>0 circular dependency clusters</b> across 152 modules, enforced by <code>tests/test_architecture.py</code>.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Crypto and protobuf are leaves</b> — they import nothing from the application layer.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Consensus changes stay gated</b> — upgrades are named, height-activated and fail loudly if mis-scheduled.</span></li>
+          </ul>
+          <div class="callout">
+            <svg><use href="#i-layers"/></svg>
+            <p><b>Storage, domain and consensus are separate.</b> Transaction validation no longer needs a live database, which makes the suite faster and the node easier to reason about.</p>
+          </div>
+        </div>
+        <div class="stack-panel reveal" data-delay="1">
+          <div class="stack-row"><span class="layer">app</span><span class="desc">Composition root — node, miner, CLI, dashboard, wallet daemon</span></div>
+          <div class="stack-row"><span class="layer">rpc</span><span class="desc">gRPC services and proxy, protobuf ↔ use cases</span></div>
+          <div class="stack-row"><span class="layer">query</span><span class="desc">Read models for address, transaction, block and token views</span></div>
+          <div class="stack-row"><span class="layer">net</span><span class="desc">P2P protocol, handshake, sync, compact blocks, peer scoring</span></div>
+          <div class="stack-row"><span class="layer">mempool</span><span class="desc">Transaction pool and admission policy</span></div>
+          <div class="stack-row"><span class="layer">consensus</span><span class="desc">Chain, validation, fork choice, PoS, finality, identity</span></div>
+          <div class="stack-row"><span class="layer">storage</span><span class="desc">LevelDB, mainchain index, repositories, migrations, snapshots</span></div>
+          <div class="stack-row"><span class="layer">domain</span><span class="desc">Blocks, headers, transactions, address state</span></div>
+          <div class="stack-row"><span class="layer">foundation</span><span class="desc">Logging, errors, clock, config schema and loader</span></div>
+          <div class="stack-row leaf"><span class="layer">leaves</span><span class="desc">Crypto, generated protobuf stubs, network data</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="p2p">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Networking</span>
+          <h2 class="section-title">Encrypted peer-to-peer transport, required by default.</h2>
+          <p class="section-lead">Every node keeps a long-term Falcon-1024 identity and negotiates an ephemeral ML-KEM-1024 key per connection. Frames are encrypted with AES-256-GCM.</p>
+        </div>
+        <div class="split">
+          <div class="reveal">
+            <div class="grid-2">
+              <div class="mini-stat"><div class="value">Falcon-1024</div><div class="label">Long-term node identity</div></div>
+              <div class="mini-stat"><div class="value">ML-KEM-1024</div><div class="label">Ephemeral key encapsulation</div></div>
+              <div class="mini-stat"><div class="value">HKDF-SHA256</div><div class="label">Directional key derivation</div></div>
+              <div class="mini-stat"><div class="value">AES-256-GCM</div><div class="label">Authenticated frames</div></div>
+            </div>
+            <p class="section-lead" style="margin-top:24px;font-size:0.92rem">
+              The side with the lower nonce acts as client; the responder encapsulates the
+              shared secret to the client's ML-KEM key. Peers that do not negotiate PQ
+              transport are disconnected unless fallback is explicitly enabled.
+            </p>
+          </div>
+          <div class="stack-panel reveal" data-delay="1">
+            <div class="stack-row"><span class="layer">1 · hello</span><span class="desc">PQH: Falcon public key, fresh ML-KEM key, 16-byte nonce, signature</span></div>
+            <div class="stack-row"><span class="layer">2 · ack</span><span class="desc">PQHA: responder encapsulates shared secret and signs the transcript</span></div>
+            <div class="stack-row"><span class="layer">3 · derive</span><span class="desc">HKDF-SHA256 derives two directional AES-256-GCM keys</span></div>
+            <div class="stack-row"><span class="layer">4 · secure</span><span class="desc">Every subsequent P2P frame is encrypted and authenticated</span></div>
+            <div class="bench-wrap" style="margin-top:14px;border:0">
+              <table class="bench-table">
+                <tbody>
+                  <tr><td>p2p_pq_enabled</td><td class="num best">true</td></tr>
+                  <tr><td>p2p_pq_required</td><td class="num best">true</td></tr>
+                  <tr><td>p2p_pq_handshake_timeout</td><td class="num">2.0 s</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fees">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Fee market</span>
+          <h2 class="section-title">Fees that price post-quantum size correctly.</h2>
+          <p class="section-lead">QSC uses an EIP-1559-lite per-byte base fee committed in the header. Genesis starts at zero, so small blocks stay free until demand appears; all fees go to the proposer.</p>
+        </div>
+        <div class="stack-panel reveal" data-delay="1">
+          <div class="stack-row"><span class="layer">target</span><span class="desc">Half of the 8–16 MiB block-size limit</span></div>
+          <div class="stack-row"><span class="layer">adjust</span><span class="desc">Next base fee moves by 1/8 of the distance from target</span></div>
+          <div class="stack-row"><span class="layer">validity</span><span class="desc">fee ≥ base_fee × transaction size, signature included</span></div>
+          <div class="stack-row"><span class="layer">wallets</span><span class="desc">The wallet daemon raises the fee automatically before signing</span></div>
+          <div class="stack-row"><span class="layer">ceiling</span><span class="desc">base_fee_max = 10⁹ shor per byte (consensus configured)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Benchmarks</span>
+          <h2 class="section-title">Measured, not marketed.</h2>
+          <p class="section-lead">Sample run on Apple silicon (<code>tools/benchmark.py</code>). TPS is derived from the block byte budget at a 60 s block time; verification is far above the byte ceiling for every scheme.</p>
+        </div>
+        <div class="bench-wrap reveal">
+          <table class="bench-table">
+            <thead>
+              <tr><th>Scheme</th><th>Tx size</th><th>Validate</th><th>TPS @8 MiB</th><th>TPS @16 MiB</th><th>Signature</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ML-DSA-44 <span class="chip">Default</span></td><td class="num">3,847 B</td><td class="num best">0.3 ms</td><td class="num">~36</td><td class="num best">~72</td><td class="num">2,420 B</td></tr>
+              <tr><td>ML-DSA-65</td><td class="num">5,376 B</td><td class="num">0.3 ms</td><td class="num">~26</td><td class="num">~52</td><td class="num">3,309 B</td></tr>
+              <tr><td>ML-DSA-87</td><td class="num">7,334 B</td><td class="num">0.5 ms</td><td class="num">~19</td><td class="num">~38</td><td class="num">4,627 B</td></tr>
+              <tr><td>SLH-DSA-SHA2-256s</td><td class="num">29,971 B</td><td class="num">1.5 ms</td><td class="num">~4.7</td><td class="num">~9.3</td><td class="num">29,792 B</td></tr>
+              <tr><td>XMSS-MT 20/2</td><td class="num">5,176 B</td><td class="num">1.5 ms</td><td class="num">~27</td><td class="num">~54</td><td class="num">4,976 B</td></tr>
+              <tr><td>XMSS h=10</td><td class="num">2,681 B</td><td class="num">1.9 ms</td><td class="num">~52</td><td class="num">~104</td><td class="num">2,500 B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-lead reveal" style="margin-top:18px;font-size:0.85rem;color:var(--muted-2)">
+          To raise throughput, increase the block-size limits rather than reducing signature security. Reproduce with <code>PYTHONPATH=src python tools/benchmark.py</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Quick start</span>
+          <h2 class="section-title">Run QSC locally.</h2>
+          <p class="section-lead">Docker is the recommended path on macOS, Linux and Windows. The first <code>up</code> creates <code>.env</code> from the example and waits for gRPC health.</p>
+          <div class="bench-wrap" style="margin-top:24px">
+            <table class="bench-table">
+              <thead><tr><th>Endpoint</th><th>Port</th></tr></thead>
+              <tbody>
+                <tr><td>P2P</td><td class="num">19001</td></tr>
+                <tr><td>Public gRPC</td><td class="num">19009</td></tr>
+                <tr><td>Prometheus metrics</td><td class="num">9101</td></tr>
+                <tr><td>Read-only dashboard</td><td class="num">8080</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="code-card reveal" data-delay="1">
+          <div class="code-head">
+            <span class="title">terminal — build &amp; run</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><span class="tok-com"># install from source</span>
+git clone https://github.com/qsc-fdn/QSC-Node.git
+cd QSC-Node
+pip install -e .
+
+<span class="tok-com"># docker: build, start, health-check</span>
+<span class="tok-cmd">qsc-deploy up</span>
+<span class="tok-cmd">qsc-deploy status</span>
+<span class="tok-cmd">qsc-deploy logs</span>
+
+<span class="tok-com"># native process instead</span>
+<span class="tok-cmd">./start.sh</span>
+<span class="tok-cmd">QSC_NETWORK=testnet ./start.sh</span>
+
+<span class="tok-com"># wallets and APIs</span>
+<span class="tok-cmd">qsc-cli --help</span>
+<span class="tok-cmd">qsc-walletd</span>
+<span class="tok-cmd">qsc-dashboard --rpc-port 19009 --port 8080</span></pre>
+        </div>
+      </div>
+      <div class="container" style="margin-top:26px">
+        <div class="callout reveal">
+          <svg><use href="#i-book"/></svg>
+          <p><b>Read the full documentation.</b> Configuration, deployment, consensus rules and API references live in the repository's <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs directory</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Go deeper into the protocol.</h2>
+            <p>Review the design docs, benchmark on your hardware, or open an issue on GitHub.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> QSC Node</a>
+            <a class="btn btn-ghost" href="contact.html">Talk to the foundation <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo.svg" alt="">
+            <span class="brand-name"><strong>QSC</strong><span>Quantum Safe Coin</span></span>
+          </a>
+          <p>A quantum-resistant Layer 1 blockchain secured by post-quantum signatures and proof-of-stake consensus.</p>
+          <div class="footer-social">
+            <a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener" aria-label="QSC Node on GitHub"><svg><use href="#i-github"/></svg></a>
+            <a href="https://github.com/qsc-fdn/White-Paper" target="_blank" rel="noopener" aria-label="QSC white paper"><svg><use href="#i-book"/></svg></a>
+            <a href="mailto:qsc.fdn@gmail.com" aria-label="Email the QSC Foundation"><svg><use href="#i-mail"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Protocol</h4>
+          <ul>
+            <li><a href="technology.html#signatures">Signature tiers</a></li>
+            <li><a href="technology.html#consensus">Consensus</a></li>
+            <li><a href="technology.html#benchmarks">Benchmarks</a></li>
+            <li><a href="index.html#tokenomics">Tokenomics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="technology.html#quickstart">Quick start</a></li>
+            <li><a href="technology.html#architecture">Architecture</a></li>
+            <li><a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">QSC Node</a></li>
+            <li><a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener">Documentation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Foundation</h4>
+          <ul>
+            <li><a href="about.html">About QSC</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/qsc-fdn/White-Paper" target="_blank" rel="noopener">White paper</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> QSC Foundation. QSC is a fork of the QRL node.</p>
+        <p>Quantum Safe Coin · Hong Kong</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
