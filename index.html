@@ -259,7 +259,7 @@
           <article class="card teal reveal" data-delay="2">
             <div class="feature-icon"><svg><use href="#i-vote"/></svg></div>
             <h3>Proof-of-stake consensus</h3>
-            <p>An on-chain validator registry, stake-weighted proposer rotation, attester rewards and two-thirds finality replace energy-hungry mining.</p>
+            <p>An on-chain validator registry, stake-weighted proposer rotation and two-thirds finality replace energy-hungry Proof-of-Work — and anyone can run a full node without staking.</p>
           </article>
           <article class="card teal reveal" data-delay="3">
             <div class="feature-icon"><svg><use href="#i-lock"/></svg></div>
@@ -285,15 +285,52 @@
       </div>
     </section>
 
+    <section class="section" id="participation">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Open participation</span>
+          <h2 class="section-title">Run a node without staking. Validate when you are ready.</h2>
+          <p class="section-lead">
+            QSC separates node operation from validation. Anyone can run a full node — the
+            miner role — without bonding QSC: sync, verify, relay transactions and use the APIs.
+            Staking is only required to enter the validator set, propose blocks and earn the
+            validator share. Block production is green by design: deterministic PoS on ordinary
+            CPUs, with no Proof-of-Work hardware race.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg><use href="#i-server"/></svg></div>
+            <h3>Run a full node</h3>
+            <p><b>No stake required.</b> Download the node, sync the chain, verify every block and relay transactions. Run it on a laptop, a home server or a cloud VM.</p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <div class="icon"><svg><use href="#i-vote"/></svg></div>
+            <h3>Stake to validate</h3>
+            <p><b>10,000 QSC bond.</b> Bonded validators are selected to propose, attest and count toward the two-thirds finality quorum. The proposer earns the remainder of the block reward plus fees.</p>
+          </article>
+          <article class="card teal reveal" data-delay="2">
+            <div class="icon"><svg><use href="#i-bolt"/></svg></div>
+            <h3>Green by design</h3>
+            <p><b>No Proof-of-Work.</b> Deterministic PoS removes the ASIC/GPU arms race. Node operation is CPU-friendly, and participation does not require a mining farm.</p>
+          </article>
+        </div>
+        <div class="callout reveal">
+          <svg><use href="#i-check"/></svg>
+          <p><b>Hybrid participation.</b> Miners can run nodes without staking; staked validators provide block production and finality. The two roles are separate, so access to the network stays permissionless while security comes from bonded stake.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="consensus">
       <div class="container split wide-left">
         <div class="reveal">
           <span class="eyebrow">Consensus &amp; finality</span>
           <h2 class="section-title">Secured by stake, finalized by quorum.</h2>
           <p class="section-lead">
-            QSC replaces Proof-of-Work with deterministic Proof-of-Stake. Proposers are
-            selected from bonded validators by stake weight, and blocks become final once
-            two thirds of stake attests.
+            QSC replaces Proof-of-Work with deterministic Proof-of-Stake. Anyone can run a
+            full node without staking; proposers are selected from bonded validators by stake
+            weight, and blocks become final once two thirds of stake attests.
           </p>
           <ul class="check-list">
             <li><svg><use href="#i-check"/></svg><span><b>Deterministic proposer rotation.</b> The seed binds chain ID, height, parent hash and the validator set, so proposers cannot grind for favourable turns.</span></li>
@@ -313,6 +350,33 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Comparison</span>
+          <h2 class="section-title">Why QSC is different.</h2>
+          <p class="section-lead">Quantum-safe signatures are the baseline. QSC pairs them with stateless key management, stake-based finality and permissionless node operation.</p>
+        </div>
+        <div class="bench-wrap reveal">
+          <table class="bench-table">
+            <thead>
+              <tr><th>Feature</th><th>QSC</th><th>QRL</th><th>Bitcoin / Ethereum</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Signatures</td><td class="best">Stateless SLH-DSA / ML-DSA</td><td>Stateful XMSS / OTS</td><td>ECDSA — not quantum-safe</td></tr>
+              <tr><td>Key management</td><td class="best">64-byte stateless address; no OTS index</td><td>One-time-key tree with a finite budget</td><td>Single key; no post-quantum migration path</td></tr>
+              <tr><td>Consensus</td><td class="best">Deterministic PoS + 2/3 finality</td><td>Proof-of-Work</td><td>PoW (BTC) / PoS (ETH)</td></tr>
+              <tr><td>Finality</td><td class="best">Explicit, stake-weighted 2/3 quorum</td><td>Probabilistic</td><td>Probabilistic (BTC) / epoch finality (ETH)</td></tr>
+              <tr><td>Node operation</td><td class="best">Permissionless; no stake to run a node</td><td>Permissionless PoW mining</td><td>Permissionless; mining/staking rules vary</td></tr>
+              <tr><td>Energy</td><td class="best">CPU-friendly PoS; no ASIC race</td><td>PoW mining</td><td>PoW (BTC) / PoS (ETH)</td></tr>
+              <tr><td>P2P transport</td><td class="best">Falcon-1024 + ML-KEM-1024, required</td><td>Classical</td><td>Classical</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-lead reveal" style="margin-top:16px;font-size:0.82rem;color:var(--muted-2)">High-level comparison of public protocol designs; QRL uses stateful XMSS and Proof-of-Work. This table is not a performance benchmark.</p>
       </div>
     </section>
 

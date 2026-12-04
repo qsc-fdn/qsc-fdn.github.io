@@ -160,7 +160,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Consensus</span>
           <h2 class="section-title">From proposal to finality.</h2>
-          <p class="section-lead">QSC uses deterministic Proof-of-Stake with an on-chain validator registry. A block is final once two thirds of bonded stake has attested to it.</p>
+          <p class="section-lead">QSC uses deterministic Proof-of-Stake with an on-chain validator registry. Anyone can run a full node without staking; staking is only required to propose and count toward finality. A block is final once two thirds of bonded stake has attested to it.</p>
         </div>
         <div class="grid-3">
           <article class="card reveal">
@@ -186,6 +186,7 @@
           <table class="bench-table">
             <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
             <tbody>
+              <tr><td>Run a node</td><td class="num best">No stake</td><td>Sync, verify and relay without bonding</td></tr>
               <tr><td>Minimum stake</td><td class="num best">10,000 QSC</td><td>Required to propose and count toward quorum</td></tr>
               <tr><td>Finality quorum</td><td class="num">2/3 of stake</td><td>Read from the voted block's state root</td></tr>
               <tr><td>Unbonding period</td><td class="num">14 days</td><td>20,160 blocks at the 60 s target</td></tr>
