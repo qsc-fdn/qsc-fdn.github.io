@@ -256,7 +256,7 @@
           <article class="card teal reveal" data-delay="2">
             <div class="feature-icon"><svg><use href="#i-vote"/></svg></div>
             <h3>权益证明共识</h3>
-            <p>链上验证者注册表、按权益加权的出块者轮换、证明者奖励和三分之二最终性，取代了高能耗的挖矿。</p>
+            <p>链上验证者注册表、按权益加权的出块者轮换和三分之二最终性取代了高能耗的工作量证明——任何人都可以无需质押运行完整节点。</p>
           </article>
           <article class="card teal reveal" data-delay="3">
             <div class="feature-icon"><svg><use href="#i-lock"/></svg></div>
@@ -282,13 +282,46 @@
       </div>
     </section>
 
+    <section class="section" id="participation">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">开放参与</span>
+          <h2 class="section-title">无需质押即可运行节点，准备好后再参与验证。</h2>
+          <p class="section-lead">
+            QSC 将节点运行与验证分离。任何人都可以运行完整节点——即矿工角色——无需质押 QSC：同步链、验证区块、转发交易并使用 API。只有进入验证者集合、出块并获得验证者份额时才需要质押。出块采用确定性权益证明，在普通 CPU 上即可运行，绿色节能，没有工作量证明的硬件竞赛。
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg><use href="#i-server"/></svg></div>
+            <h3>运行完整节点</h3>
+            <p><b>无需质押。</b> 下载节点、同步链、验证每个区块并转发交易。可以在笔记本电脑、家庭服务器或云主机上运行。</p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <div class="icon"><svg><use href="#i-vote"/></svg></div>
+            <h3>质押成为验证者</h3>
+            <p><b>10,000 QSC 质押。</b> 已质押验证者会被选为出块者、证明者，并计入三分之二最终性法定人数。出块者获得区块奖励的剩余部分及手续费。</p>
+          </article>
+          <article class="card teal reveal" data-delay="2">
+            <div class="icon"><svg><use href="#i-bolt"/></svg></div>
+            <h3>绿色设计</h3>
+            <p><b>无需工作量证明。</b> 确定性 PoS 消除了 ASIC/GPU 军备竞赛。节点运行对 CPU 友好，参与网络不需要矿场。</p>
+          </article>
+        </div>
+        <div class="callout reveal">
+          <svg><use href="#i-check"/></svg>
+          <p><b>混合参与模式。</b> 矿工无需质押即可运行节点；已质押验证者负责出块与最终性。两种角色相互分离，因此网络访问保持无许可，而安全性来自质押权益。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="consensus">
       <div class="container split wide-left">
         <div class="reveal">
           <span class="eyebrow">共识与最终性</span>
           <h2 class="section-title">由权益保障，由法定人数最终确定。</h2>
           <p class="section-lead">
-            QSC 以确定性权益证明取代工作量证明。出块者按权益权重从已质押验证者中选出，一旦三分之二权益完成证明，区块即最终确定。
+            QSC 以确定性权益证明取代工作量证明。任何人都可以无需质押运行完整节点；出块者按权益权重从已质押验证者中选出，一旦三分之二权益完成证明，区块即最终确定。
           </p>
           <ul class="check-list">
             <li><svg><use href="#i-check"/></svg><span><b>确定性出块者轮换。</b> 种子绑定链 ID、高度、父哈希和验证者集合，因此出块者无法通过反复尝试来操纵有利出块顺序。</span></li>
@@ -308,6 +341,33 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">对比</span>
+          <h2 class="section-title">QSC 为何与众不同。</h2>
+          <p class="section-lead">量子安全签名只是基础。QSC 将其与无状态密钥管理、基于权益的最终性和无许可节点运行相结合。</p>
+        </div>
+        <div class="bench-wrap reveal">
+          <table class="bench-table">
+            <thead>
+              <tr><th>特性</th><th>QSC</th><th>QRL</th><th>比特币 / 以太坊</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>签名</td><td class="best">无状态 SLH-DSA / ML-DSA</td><td>有状态 XMSS / OTS</td><td>ECDSA——非量子安全</td></tr>
+              <tr><td>密钥管理</td><td class="best">64 字节无状态地址；无 OTS 索引</td><td>一次性密钥树，预算有限</td><td>单一密钥；无后量子迁移路径</td></tr>
+              <tr><td>共识</td><td class="best">确定性 PoS + 2/3 最终性</td><td>工作量证明</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
+              <tr><td>最终性</td><td class="best">明确的 2/3 权益最终性</td><td>概率性</td><td>概率性（BTC）/ 纪元最终性（ETH）</td></tr>
+              <tr><td>节点运行</td><td class="best">无许可；无需质押即可运行节点</td><td>无许可 PoW 挖矿</td><td>无许可；挖矿/质押规则各异</td></tr>
+              <tr><td>能源</td><td class="best">CPU 友好 PoS；无 ASIC 竞赛</td><td>PoW 挖矿</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
+              <tr><td>P2P 传输</td><td class="best">Falcon-1024 + ML-KEM-1024，强制启用</td><td>传统传输</td><td>传统传输</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-lead reveal" style="margin-top:16px;font-size:0.82rem;color:var(--muted-2)">基于公开协议设计的高层对比；QRL 使用有状态 XMSS 与工作量证明。本表不是性能基准。</p>
       </div>
     </section>
 
