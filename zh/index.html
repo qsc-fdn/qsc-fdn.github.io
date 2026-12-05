@@ -304,7 +304,7 @@
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-vote"/></svg></div>
             <h3>质押成为验证者</h3>
-            <p><b>10,000 QSC 质押。</b> 已质押验证者会被选为出块者、证明者，并计入三分之二最终性法定人数。出块者获得区块奖励的剩余部分及手续费。</p>
+            <p><b>10,000 QSC 质押。</b> 已质押验证者会被选为出块者、证明者，并计入三分之二最终性法定人数。奖励可以发送到独立的挖矿地址：若该地址低于 10,000 QSC，其份额会通过 Mode 2 自动质押，直至达到质押门槛。</p>
           </article>
           <article class="card teal reveal" data-delay="2">
             <div class="icon"><svg><use href="#i-bolt"/></svg></div>
@@ -363,15 +363,15 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           </article>
           <article class="code-card reveal" data-delay="2">
             <div class="code-head">
-              <span class="title">3 · 绿色挖矿节点（无需质押）</span>
+              <span class="title">3 · 绿色挖矿节点（Mode 2）</span>
               <button class="copy-btn" type="button">复制</button>
             </div>
-            <pre><span class="tok-com"># 绿色、CPU 友好的完整节点，无需质押</span>
-<span class="tok-cmd">qsc-node</span> --qrldir ~/.qsc-green
+            <pre><span class="tok-com"># 已质押出块者 + 独立奖励地址</span>
+<span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;reward-address&gt;
 
-<span class="tok-com"># 测试网版本</span>
-<span class="tok-cmd">qsc-node</span> --network-type testnet --qrldir ~/.qsc-green-testnet</pre>
-            <p class="run-note">无需质押即可运行和验证。若要出块并获得奖励，请使用质押验证者。</p>
+<span class="tok-com"># 奖励地址可以低于 10,000 QSC</span>
+<span class="tok-com"># 其份额通过 Mode 2 自动质押，直至达到门槛</span></pre>
+            <p class="run-note">出块密钥必须已质押。挖矿地址可以从 0 QSC 开始；其出块者份额会累积在待处理池中，并通过 Mode 2 自动质押，直至达到 10,000 QSC 质押门槛。</p>
           </article>
         </div>
       </div>

@@ -312,7 +312,7 @@
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-vote"/></svg></div>
             <h3>Stake to validate</h3>
-            <p><b>10,000 QSC bond.</b> Bonded validators are selected to propose, attest and count toward the two-thirds finality quorum. The proposer earns the remainder of the block reward plus fees.</p>
+            <p><b>10,000 QSC bond.</b> Bonded validators are selected to propose, attest and count toward the two-thirds finality quorum. Rewards can go to a separate mining address: below the 10,000 QSC bond it auto-stakes via Mode 2 until the bond is reached.</p>
           </article>
           <article class="card teal reveal" data-delay="2">
             <div class="icon"><svg><use href="#i-bolt"/></svg></div>
@@ -371,15 +371,15 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           </article>
           <article class="code-card reveal" data-delay="2">
             <div class="code-head">
-              <span class="title">3 · Green mining node (no stake)</span>
+              <span class="title">3 · Green mining node (Mode 2)</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><span class="tok-com"># green, CPU-friendly full node without staking</span>
-<span class="tok-cmd">qsc-node</span> --qrldir ~/.qsc-green
+            <pre><span class="tok-com"># staked proposer + separate reward address</span>
+<span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;reward-address&gt;
 
-<span class="tok-com"># testnet variant</span>
-<span class="tok-cmd">qsc-node</span> --network-type testnet --qrldir ~/.qsc-green-testnet</pre>
-            <p class="run-note">Runs and verifies without a bond. To produce blocks and earn, use the staking validator.</p>
+<span class="tok-com"># the reward address may start below 10,000 QSC</span>
+<span class="tok-com"># its share auto-stakes (Mode 2) until the bond is reached</span></pre>
+            <p class="run-note">The proposer key must be staked. The mining address can start with 0 QSC; its proposer share accrues in the pending pool and auto-stakes via Mode 2 until it reaches the 10,000 QSC bond.</p>
           </article>
         </div>
       </div>
