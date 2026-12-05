@@ -164,11 +164,11 @@
     <section class="section threat" id="threat">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">The quantum threat</span>
-          <h2 class="section-title">The cryptography securing blockchains today has an expiry date.</h2>
+          <span class="eyebrow">The threat landscape</span>
+          <h2 class="section-title">Two fronts: quantum computers and AI-powered attacks.</h2>
           <p class="section-lead">
-            Bitcoin and Ethereum sign with ECDSA. Shor's algorithm breaks that assumption.
-            QSC is designed from genesis for the machines that come next.
+            Quantum computers break the cryptography. AI scales the attack on everything
+            around it — implementations, wallets and people. QSC is designed for both.
           </p>
         </div>
         <div class="grid-3">
@@ -178,15 +178,19 @@
             <p>Both rely on factoring and discrete logarithms. A cryptographically relevant quantum computer solves those problems, making today's signatures forgeable.</p>
           </article>
           <article class="card reveal" data-delay="2">
-            <div class="num">02 / HARVEST NOW</div>
-            <h3>Signed data can be attacked later</h3>
-            <p>Adversaries can record public keys and transactions today, then forge or decrypt once the hardware matures. Migrating after the fact is too late.</p>
+            <div class="num">02 / AI-SCALED ATTACKS</div>
+            <h3>AI automates the attack surface</h3>
+            <p>AI does not break the lattice or hash assumptions, but it automates vulnerability discovery, fuzzing, phishing and deepfakes. It lowers the cost and raises the speed of attacks on wallets, nodes and users.</p>
           </article>
           <article class="card reveal" data-delay="3">
-            <div class="num">03 / LONG-LIVED VALUE</div>
-            <h3>Assets must stay unforgeable for decades</h3>
-            <p>Wallets, treasuries and records outlive hardware cycles. Post-quantum security has to live in the protocol, not in an optional add-on.</p>
+            <div class="num">03 / HARVEST + AUTOMATE</div>
+            <h3>Long-lived value, automated adversaries</h3>
+            <p>Adversaries can record public keys today and automate exploitation later. Long-lived assets need post-quantum cryptography and a smaller surface for AI to scan.</p>
           </article>
+        </div>
+        <div class="callout reveal" style="margin-top:24px">
+          <svg><use href="#i-shield"/></svg>
+          <p><b>Defense in depth.</b> Post-quantum signatures answer the mathematical threat. A small, deterministic core — no EVM or smart-contract surface, a read-only explorer by default, explicit signing, a fee market and peer scoring — reduces the surface AI can scan and exploit.</p>
         </div>
       </div>
     </section>

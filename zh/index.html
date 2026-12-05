@@ -163,10 +163,10 @@
     <section class="section threat" id="threat">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">量子威胁</span>
-          <h2 class="section-title">如今保护区块链的密码学，终有失效的一天。</h2>
+          <span class="eyebrow">威胁态势</span>
+          <h2 class="section-title">两条战线：量子计算机与 <span style="white-space:nowrap">AI 攻击</span>。</h2>
           <p class="section-lead">
-            比特币和以太坊使用 ECDSA 签名，而 Shor 算法会打破这一假设。QSC 从创世区块起就为下一代计算设备而设计。
+            量子计算机会破解密码学；AI 则放大了围绕它的攻击——实现漏洞、钱包和用户。QSC 同时为两者而设计。
           </p>
         </div>
         <div class="grid-3">
@@ -176,15 +176,19 @@
             <p>两者都依赖因数分解和离散对数。一旦出现具备实用能力的量子计算机，这些问题便可被求解，当今的签名也将可被伪造。</p>
           </article>
           <article class="card reveal" data-delay="2">
-            <div class="num">02 / 先收集，后解密</div>
-            <h3>已签名的数据可在日后被攻击</h3>
-            <p>攻击者可以在今天记录公钥和交易，待硬件成熟后再伪造或解密。事后迁移为时已晚。</p>
+            <div class="num">02 / AI 放大的攻击</div>
+            <h3>AI 自动化攻击面</h3>
+            <p>AI 不会破解格基或哈希假设，但会自动化漏洞发现、模糊测试、钓鱼和深度伪造。它降低了攻击成本，提高了对钱包、节点和用户的攻击速度。</p>
           </article>
           <article class="card reveal" data-delay="3">
-            <div class="num">03 / 长期价值</div>
-            <h3>资产必须在数十年内保持不可伪造</h3>
-            <p>钱包、财库和记录的生命周期远超硬件迭代周期。后量子安全必须内置于协议，而不是可选附加组件。</p>
+            <div class="num">03 / 先收集，后自动化</div>
+            <h3>长期价值，自动化对手</h3>
+            <p>攻击者可以在今天记录公钥，日后自动化利用。长期资产需要后量子密码学，以及更小、更难被 AI 扫描的攻击面。</p>
           </article>
+        </div>
+        <div class="callout reveal" style="margin-top:24px">
+          <svg><use href="#i-shield"/></svg>
+          <p><b>纵深防御。</b> 后量子签名应对数学威胁。小而确定的核——没有 EVM 或智能合约攻击面、默认只读浏览器、显式签名、费用市场和对等节点评分——缩小了 AI 可扫描和利用的表面。</p>
         </div>
       </div>
     </section>
