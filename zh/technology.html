@@ -154,6 +154,32 @@
       </div>
     </section>
 
+    <section class="section" id="threat-model">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">威胁模型</span>
+          <h2 class="section-title">量子破解数学，AI 攻击其他一切。</h2>
+          <p class="section-lead">QSC 的威胁模型同时覆盖两者：用后量子密码学应对数学破解，用刻意缩小的攻击面应对 AI 加速的实现、钱包和用户攻击。</p>
+        </div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <div class="icon"><svg><use href="#i-atom"/></svg></div>
+            <h3>量子计算机</h3>
+            <p>Shor 算法破解 ECDSA 与 RSA；Grover 算法削弱对称原语。QSC 从创世起使用 SLH-DSA 与 ML-DSA 签名，共识中绝不回退到经典签名。</p>
+          </article>
+          <article class="card teal reveal" data-delay="1">
+            <div class="icon"><svg><use href="#i-cpu"/></svg></div>
+            <h3>AI 加速的攻击</h3>
+            <p>AI 不会破解格基或哈希假设，但会大规模自动化漏洞发现、模糊测试、钓鱼、深度伪造和钱包盗取。QSC 选择缩小攻击面，而不是假设用户能识别机器。</p>
+          </article>
+        </div>
+        <div class="callout reveal">
+          <svg><use href="#i-shield"/></svg>
+          <p><b>QSC 如何缩小 AI 攻击面。</b> 没有 EVM 或智能合约执行；默认只读浏览器；显式签名；链上验证者注册表、质押与罚没；按字节费用市场与对等节点评分；以及可测试、可复现的开源 Python 核心。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="consensus">
       <div class="container">
         <div class="section-head reveal">
