@@ -172,13 +172,13 @@
         <div class="grid-3">
           <article class="card reveal" data-delay="1">
             <div class="num">01 / 已破译的原语</div>
-            <h3>Shor 算法可破解 ECDSA 与 RSA</h3>
-            <p>两者都依赖因数分解和离散对数。一旦出现具备实用能力的量子计算机，这些问题便可被求解，当今的签名也将可被伪造。</p>
+            <h3>Shor 算法求解 ECDLP，破解 ECDSA 与 RSA</h3>
+            <p>ECDSA 依赖椭圆曲线离散对数问题（ECDLP），RSA 依赖因数分解。足够大的量子计算机可用 Shor 算法求解两者，使当今的签名可被伪造。</p>
           </article>
           <article class="card reveal" data-delay="2">
             <div class="num">02 / AI 放大的攻击</div>
-            <h3>AI 自动化攻击面</h3>
-            <p>AI 不会破解格基或哈希假设，但会自动化漏洞发现、模糊测试、钓鱼和深度伪造。它降低了攻击成本，提高了对钱包、节点和用户的攻击速度。</p>
+            <h3>AI 放大攻击面</h3>
+            <p>AI 目前无法在密码学规模上求解 ECDLP，但会自动化漏洞发现、侧信道分析、模糊测试、钓鱼和深度伪造，降低攻击成本并提高对钱包、节点和用户的攻击速度，也可能加速密码分析研究。</p>
           </article>
           <article class="card reveal" data-delay="3">
             <div class="num">03 / 先收集，后自动化</div>
