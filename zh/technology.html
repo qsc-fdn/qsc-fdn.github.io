@@ -159,7 +159,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">威胁模型</span>
           <h2 class="section-title">量子破解数学，AI 攻击其他一切。</h2>
-          <p class="section-lead">QSC 的威胁模型同时覆盖两者：用后量子密码学应对数学破解，用刻意缩小的攻击面应对 AI 加速的实现、钱包和用户攻击。</p>
+          <p class="section-lead">QSC 假设 ECDLP 终将失效——不仅因为 Shor 算法，也因为 AI 的发展正在加速密码分析以及针对实现、钱包和用户的自动化攻击。</p>
         </div>
         <div class="grid-2">
           <article class="card reveal">
@@ -169,13 +169,13 @@
           </article>
           <article class="card teal reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-cpu"/></svg></div>
-            <h3>AI 加速的攻击</h3>
-            <p>AI 目前无法在密码学规模上求解 ECDLP，但会大规模自动化漏洞发现、侧信道分析、模糊测试、钓鱼、深度伪造和钱包盗取，并可能加速密码分析研究。QSC 选择缩小攻击面，而不是假设用户能识别机器。</p>
+            <h3>AI 正在压缩 ECDLP 的时间窗口</h3>
+            <p>AI 的发展正在加速密码分析研究、侧信道分析、漏洞发现和自动化利用。我们把 ECDLP 视为不断贬值的假设，而不是永久保证，并缩小 AI 可扫描的攻击面。</p>
           </article>
         </div>
         <div class="callout reveal">
           <svg><use href="#i-shield"/></svg>
-          <p><b>QSC 如何缩小 AI 攻击面。</b> 没有 EVM 或智能合约执行；默认只读浏览器；显式签名；链上验证者注册表、质押与罚没；按字节费用市场与对等节点评分；以及可测试、可复现的开源 Python 核心。</p>
+          <p><b>我们的设计假设：ECDLP 终将失效。</b> 后量子签名消除了对它的依赖；没有 EVM 或智能合约执行、默认只读浏览器、显式签名、链上验证者注册表、质押与罚没、按字节费用市场和对等节点评分，以及可测试的开源 Python 核心，共同缩小 AI 可扫描的攻击面。</p>
         </div>
       </div>
     </section>
