@@ -166,12 +166,12 @@
           <article class="card reveal">
             <div class="icon"><svg><use href="#i-atom"/></svg></div>
             <h3>Quantum computers</h3>
-            <p>Shor's algorithm breaks ECDSA and RSA; Grover's weakens symmetric primitives. QSC signs with SLH-DSA and ML-DSA from genesis and never falls back to classical signatures in consensus.</p>
+            <p>Shor's algorithm solves the elliptic-curve discrete logarithm problem (ECDLP) and breaks ECDSA/RSA; Grover's weakens symmetric primitives. QSC signs with SLH-DSA and ML-DSA from genesis and never falls back to classical signatures in consensus.</p>
           </article>
           <article class="card teal reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-cpu"/></svg></div>
             <h3>AI-accelerated attacks</h3>
-            <p>AI does not break the lattice or hash assumptions, but it automates vulnerability discovery, fuzzing, phishing, deepfakes and wallet draining at scale. QSC reduces that surface instead of assuming users can out-identify a machine.</p>
+            <p>AI does not solve ECDLP at cryptographic sizes today, but it automates vulnerability discovery, side-channel analysis, fuzzing, phishing, deepfakes and wallet draining at scale, and can accelerate cryptanalysis research. QSC reduces that surface instead of assuming users can out-identify a machine.</p>
           </article>
         </div>
         <div class="callout reveal">
