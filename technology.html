@@ -152,6 +152,10 @@
             <p>Proposer headers, attestations, transactions and staking payloads are bound to a chain ID derived from the genesis block, preventing replay across networks.</p>
           </div>
         </div>
+        <div class="callout reveal">
+          <svg><use href="#i-check"/></svg>
+          <p><b>Schemes are scheduled, not swapped.</b> Scheme ids 6–15 are reserved for later adoption; a scheme can ship ahead of its activation height, retirement takes effect at a scheduled height, and re-enabling a retired scheme waits 40,000 blocks — four times the ordinary delay.</p>
+        </div>
       </div>
     </section>
 
@@ -193,7 +197,7 @@
             <div class="icon"><svg><use href="#i-vote"/></svg></div>
             <span class="tag">STEP 01</span>
             <h3>Propose</h3>
-            <p>A stake-weighted proposer is selected deterministically from the parent block's validator set. The signed header commits to the chain ID, height and parent hash.</p>
+            <p>A stake-weighted proposer is selected deterministically from the parent block's validator set. The signed header commits to the chain ID, height, parent hash and round, so two proposals at one height can never share an identity.</p>
           </article>
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-network"/></svg></div>
@@ -205,7 +209,7 @@
             <div class="icon"><svg><use href="#i-shield"/></svg></div>
             <span class="tag">STEP 03</span>
             <h3>Finalize</h3>
-            <p>At a two-thirds stake quorum a certificate is persisted. Reorgs cannot roll back through a finalized height, and equivocating keys are excluded immediately.</p>
+            <p>At a two-thirds stake quorum a certificate is persisted. From block 2 the header commits the parent's certificate by digest and the bytes travel in the block body; above 100 validators a deterministic, stake-weighted sample of 100 signs. Reorgs cannot roll back through a finalized height.</p>
           </article>
         </div>
         <div class="bench-wrap reveal" style="margin-top:26px">
@@ -218,6 +222,11 @@
               <tr><td>Unbonding period</td><td class="num">14 days</td><td>20,160 blocks at the 60 s target</td></tr>
               <tr><td>Equivocation penalty</td><td class="num">100%</td><td>Bonded and unbonding stake slashed</td></tr>
               <tr><td>Liveness penalty</td><td class="num">100 QSC</td><td>10% of the bond per missed slot</td></tr>
+              <tr><td>Validator registry</td><td class="num">1,024 slots</td><td>One 1,000 QSC bond per slot</td></tr>
+              <tr><td>Proposal rounds</td><td class="num">up to 8</td><td>A silent round-0 proposer hands the height on</td></tr>
+              <tr><td>Live-set window</td><td class="num">288 blocks</td><td>Idle validators stop counting toward quorum</td></tr>
+              <tr><td>Validator exit delay</td><td class="num">288 blocks</td><td>≈5 hours at the 60 s target</td></tr>
+              <tr><td>Finality certificate</td><td class="num">bounded</td><td>Digest in header, bytes in body; 100-signer committee above 100 validators</td></tr>
               <tr><td>Attester share</td><td class="num">20%</td><td>Split by stake; proposer earns the rest plus fees</td></tr>
             </tbody>
           </table>
@@ -243,6 +252,7 @@
             <li><svg><use href="#i-check"/></svg><span><b>159 modules under layer contracts</b> — imports that cross the defined boundaries fail <code>tests/test_architecture.py</code>.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Crypto and protobuf are leaves</b> — they import nothing from the application layer.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Consensus changes stay gated</b> — upgrades are named, height-activated and fail loudly if mis-scheduled.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Governance is deliberately narrow.</b> An on-chain policy record changes signature-scheme enablement and the approval rule itself, weighted by bonded stake; rewards, fees, supply and state layout stay fork territory.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Genesis data is release data.</b> The node loads the packaged genesis for the selected network; a modified <code>genesis.yml</code> is rejected, and the loaded genesis must match the compiled-in release hash.</span></li>
           </ul>
           <div class="callout">
@@ -302,6 +312,10 @@
             </div>
           </div>
         </div>
+        <div class="callout reveal">
+          <svg><use href="#i-check"/></svg>
+          <p><b>Recovery is part of the protocol.</b> A download that applies nothing for 120 seconds is restarted from a fresh chain comparison, an unfinalized fork branch is abandoned only above the finalized height, and the current finality vote is re-sent to every new peer so a missed gossip cannot leave a block one vote short.</p>
+        </div>
       </div>
     </section>
 
@@ -316,6 +330,7 @@
           <div class="stack-row"><span class="layer">target</span><span class="desc">Half of the 8–16 MiB block-size limit</span></div>
           <div class="stack-row"><span class="layer">adjust</span><span class="desc">Next base fee moves by 1/8 of the distance from target</span></div>
           <div class="stack-row"><span class="layer">validity</span><span class="desc">fee ≥ base_fee × transaction size, signature included</span></div>
+          <div class="stack-row"><span class="layer">replacement</span><span class="desc">Same nonce, ≥10% higher fee and no lower fee per byte</span></div>
           <div class="stack-row"><span class="layer">wallets</span><span class="desc">The wallet daemon raises the fee automatically before signing</span></div>
           <div class="stack-row"><span class="layer">ceiling</span><span class="desc">base_fee_max = 10⁹ shor per byte (consensus configured)</span></div>
         </div>
@@ -395,7 +410,7 @@ pip install -e .
       <div class="container" style="margin-top:26px">
         <div class="callout reveal">
           <svg><use href="#i-book"/></svg>
-          <p><b>Read the full documentation.</b> Configuration, deployment, consensus rules and API references live in the repository's <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs directory</a>. The read-only QSC Explorer is a separate project that reads the public gRPC API.</p>
+          <p><b>Read the full documentation.</b> Configuration, deployment, consensus rules and API references live in the repository's <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs directory</a>. The pinned mainnet genesis and bootstrap validator registry ship inside the package, and the read-only QSC Explorer is a separate project that reads the public gRPC API.</p>
         </div>
       </div>
     </section>

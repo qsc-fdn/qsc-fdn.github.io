@@ -264,7 +264,7 @@
           <article class="card teal reveal" data-delay="2">
             <div class="feature-icon"><svg><use href="#i-vote"/></svg></div>
             <h3>Proof-of-stake consensus</h3>
-            <p>An on-chain validator registry, stake-weighted proposer rotation and two-thirds finality replace energy-hungry Proof-of-Work — and anyone can run a full node without staking.</p>
+            <p>An on-chain validator registry, stake-weighted proposer rotation and two-thirds finality replace energy-hungry Proof-of-Work. Proposal rounds keep a silent proposer from stalling the chain, and anyone can run a full node without staking.</p>
           </article>
           <article class="card teal reveal" data-delay="3">
             <div class="feature-icon"><svg><use href="#i-lock"/></svg></div>
@@ -284,7 +284,7 @@
           <article class="card teal reveal" data-delay="3">
             <div class="feature-icon"><svg><use href="#i-gauge"/></svg></div>
             <h3>Dynamic fee market</h3>
-            <p>An EIP-1559-lite per-byte base fee adjusts with block fullness, prices large PQ signatures correctly and pays the proposer.</p>
+            <p>An EIP-1559-lite per-byte base fee adjusts with block fullness, prices large PQ signatures correctly and pays the proposer. A stuck transaction can be replaced by one paying 10% more.</p>
           </article>
         </div>
       </div>
@@ -397,6 +397,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           </p>
           <ul class="check-list">
             <li><svg><use href="#i-check"/></svg><span><b>Deterministic proposer rotation.</b> The seed binds chain ID, height, parent hash and the validator set, so proposers cannot grind for favourable turns.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Liveness instead of a halt.</b> If the scheduled proposer stays silent, the right to propose moves to the next signer in rounds up to 8, and a validator idle for a 288-block window stops counting toward the finality quorum.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Attester rewards split by stake.</b> The proposer earns the remainder plus all transaction fees, recomputed from committed parent state.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Economic security with real penalties.</b> Equivocation slashes 100% of bonded and unbonding stake, and a missed slot burns 100 QSC (10% of the bond); withdrawals wait through a 14-day unbonding period.</span></li>
           </ul>
@@ -537,7 +538,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
             <div class="marker">03</div>
             <div>
               <h3>Bonded staking &amp; finality gadget <span class="pill active">In progress</span></h3>
-              <p>Bonded staking, signed attestations, persisted quorum certificates, 2/3 stake finality and slashing are in place; parameter governance and validator operations remain.</p>
+              <p>Bonded staking, signed attestations, persisted quorum certificates, 2/3 stake finality and slashing are in place. An on-chain policy record now governs signature-scheme enablement and its own approval rule; validator operations and broader parameters remain.</p>
             </div>
           </div>
           <div class="road-item active reveal" data-delay="3">
@@ -567,6 +568,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           <ul class="check-list">
             <li><svg><use href="#i-terminal"/></svg><span><b>qsc-deploy</b> — cross-platform up / status / logs / down / reset.</span></li>
             <li><svg><use href="#i-wallet"/></svg><span><b>qsc-cli</b> — post-quantum wallets, transfers, tokens and multi-sig.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Packaged genesis</b> — the pinned mainnet genesis and the bootstrap validator registry ship with the node, so a fresh install starts from the release state root.</span></li>
             <li><svg><use href="#i-server"/></svg><span><b>QSC Explorer</b> — read-only explorer, maintained as a separate project, with status, blocks and peers.</span></li>
           </ul>
           <div class="hero-cta" style="margin-top:28px;margin-bottom:0">
