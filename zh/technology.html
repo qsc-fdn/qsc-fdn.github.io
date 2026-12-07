@@ -212,17 +212,18 @@
             <thead><tr><th>参数</th><th>数值</th><th>说明</th></tr></thead>
             <tbody>
               <tr><td>运行节点</td><td class="num best">无需质押</td><td>无需质押即可同步、验证和转发</td></tr>
-              <tr><td>最低质押</td><td class="num best">10,000 QSC</td><td>出块并计入法定人数的必要条件</td></tr>
+              <tr><td>最低质押</td><td class="num best">1,000 QSC</td><td>出块并计入法定人数的必要条件</td></tr>
               <tr><td>最终性法定人数</td><td class="num">三分之二权益</td><td>从被投票区块的状态根读取</td></tr>
               <tr><td>解绑期</td><td class="num">14 天</td><td>60 秒目标下 20,160 个区块</td></tr>
               <tr><td>双重签名惩罚</td><td class="num">100%</td><td>罚没已质押与解绑中的权益</td></tr>
+              <tr><td>出块缺席惩罚</td><td class="num">100 QSC</td><td>每次错过时隙燃烧质押的 10%</td></tr>
               <tr><td>证明者份额</td><td class="num">20%</td><td>按权益分配；出块者获得其余部分及手续费</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout reveal">
           <svg><use href="#i-check"/></svg>
-          <p><b>Mode 2 奖励。</b> coinbase 支付给配置的挖矿地址，该地址可以与已质押出块者分离。若其持有低于 10,000 QSC，其出块者份额会累积在待处理池中，并自动质押直至达到质押门槛。</p>
+          <p><b>Mode 2 奖励。</b> coinbase 支付给配置的挖矿地址，该地址可以与已质押出块者分离。若其持有低于 1,000 QSC，其出块者份额会累积在待处理池中，并自动质押直至达到质押门槛。</p>
         </div>
       </div>
     </section>
@@ -233,10 +234,10 @@
           <span class="eyebrow">架构</span>
           <h2 class="section-title">小而清晰的包，单向依赖。</h2>
           <p class="section-lead">
-            节点正从单一核心包演进为具有强制依赖规则的十个层。导入图已经是无环的，因此只需移动文件即可划清边界，而不是拆解循环依赖。
+            节点正从单一核心包演进为具有强制依赖规则的十个层。通过移动文件来划清边界，依赖规则由 <code>tests/test_architecture.py</code> 检查。
           </p>
           <ul class="check-list">
-            <li><svg><use href="#i-check"/></svg><span><b>0 个循环依赖簇</b> 覆盖 152 个模块，由 <code>tests/test_architecture.py</code>.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>159 个模块遵循分层契约</b> —— 跨越既定边界的导入会被 <code>tests/test_architecture.py</code> 拒绝。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>加密与 protobuf 是叶子层</b> ——它们不从应用层导入任何内容。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>共识变更始终保持门槛控制</b> ——升级有名称、按高度激活，若调度错误会明确失败。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>创世数据属于发布数据。</b> 节点为所选网络加载随发布包提供的创世文件；被修改的 <code>genesis.yml</code> 会被拒绝，且加载的创世数据必须与编译内置的发布哈希匹配。</span></li>
@@ -247,7 +248,7 @@
           </div>
         </div>
         <div class="stack-panel reveal" data-delay="1">
-          <div class="stack-row"><span class="layer">app</span><span class="desc">组合根 — 节点、出块者、CLI、仪表盘、钱包守护进程</span></div>
+          <div class="stack-row"><span class="layer">app</span><span class="desc">组合根 — 节点、出块者、CLI、钱包守护进程</span></div>
           <div class="stack-row"><span class="layer">rpc</span><span class="desc">gRPC 服务与代理，protobuf ↔ 用例</span></div>
           <div class="stack-row"><span class="layer">query</span><span class="desc">面向 API 的读模型（地址、交易、区块、代币视图）</span></div>
           <div class="stack-row"><span class="layer">net</span><span class="desc">P2P 协议、握手、同步、紧凑区块、对等节点评分</span></div>
@@ -355,7 +356,7 @@
                 <tr><td>P2P</td><td class="num">19001</td></tr>
                 <tr><td>公共 gRPC</td><td class="num">19009</td></tr>
                 <tr><td>Prometheus 指标</td><td class="num">9101</td></tr>
-                <tr><td>只读仪表盘</td><td class="num">8080</td></tr>
+                <tr><td>只读区块浏览器</td><td class="num">8080</td></tr>
               </tbody>
             </table>
           </div>
@@ -382,13 +383,14 @@ pip install -e .
 <span class="tok-com"># 钱包与 API</span>
 <span class="tok-cmd">qsc-cli --help</span>
 <span class="tok-cmd">qsc-walletd</span>
-<span class="tok-cmd">qsc-dashboard --rpc-port 19009 --port 8080</span></pre>
+<span class="tok-com"># API 代理</span>
+<span class="tok-cmd">qsc-grpcproxy</span></pre>
         </div>
       </div>
       <div class="container" style="margin-top:26px">
         <div class="callout reveal">
           <svg><use href="#i-book"/></svg>
-          <p><b>阅读完整文档。</b> 配置、部署、共识规则和 API 参考位于仓库的 <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs 目录</a>.</p>
+          <p><b>阅读完整文档。</b> 配置、部署、共识规则和 API 参考位于仓库的 <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs 目录</a>. 只读 QSC Explorer 是独立项目，通过公共 gRPC API 读取链数据。</p>
         </div>
       </div>
     </section>

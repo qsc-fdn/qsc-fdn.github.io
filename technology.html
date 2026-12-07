@@ -213,17 +213,18 @@
             <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
             <tbody>
               <tr><td>Run a node</td><td class="num best">No stake</td><td>Sync, verify and relay without bonding</td></tr>
-              <tr><td>Minimum stake</td><td class="num best">10,000 QSC</td><td>Required to propose and count toward quorum</td></tr>
+              <tr><td>Minimum stake</td><td class="num best">1,000 QSC</td><td>Required to propose and count toward quorum</td></tr>
               <tr><td>Finality quorum</td><td class="num">2/3 of stake</td><td>Read from the voted block's state root</td></tr>
               <tr><td>Unbonding period</td><td class="num">14 days</td><td>20,160 blocks at the 60 s target</td></tr>
               <tr><td>Equivocation penalty</td><td class="num">100%</td><td>Bonded and unbonding stake slashed</td></tr>
+              <tr><td>Liveness penalty</td><td class="num">100 QSC</td><td>10% of the bond per missed slot</td></tr>
               <tr><td>Attester share</td><td class="num">20%</td><td>Split by stake; proposer earns the rest plus fees</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout reveal">
           <svg><use href="#i-check"/></svg>
-          <p><b>Mode 2 rewards.</b> The coinbase pays the configured mining address, which may be separate from the staked proposer. If it holds less than 10,000 QSC, its proposer share accrues in a pending pool and auto-stakes until the bond is reached.</p>
+          <p><b>Mode 2 rewards.</b> The coinbase pays the configured mining address, which may be separate from the staked proposer. If it holds less than 1,000 QSC, its proposer share accrues in a pending pool and auto-stakes until the bond is reached.</p>
         </div>
       </div>
     </section>
@@ -235,11 +236,11 @@
           <h2 class="section-title">Small packages, one-way dependencies.</h2>
           <p class="section-lead">
             The node is being evolved from a single core package into ten layers with
-            enforced dependency rules. The import graph is already acyclic, so boundaries
-            are reached by moving files — not by untangling cycles.
+            enforced dependency rules. Boundaries are reached by moving files, with the
+            layer contracts checked by <code>tests/test_architecture.py</code>.
           </p>
           <ul class="check-list">
-            <li><svg><use href="#i-check"/></svg><span><b>0 circular dependency clusters</b> across 152 modules, enforced by <code>tests/test_architecture.py</code>.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>159 modules under layer contracts</b> — imports that cross the defined boundaries fail <code>tests/test_architecture.py</code>.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Crypto and protobuf are leaves</b> — they import nothing from the application layer.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Consensus changes stay gated</b> — upgrades are named, height-activated and fail loudly if mis-scheduled.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Genesis data is release data.</b> The node loads the packaged genesis for the selected network; a modified <code>genesis.yml</code> is rejected, and the loaded genesis must match the compiled-in release hash.</span></li>
@@ -250,7 +251,7 @@
           </div>
         </div>
         <div class="stack-panel reveal" data-delay="1">
-          <div class="stack-row"><span class="layer">app</span><span class="desc">Composition root — node, miner, CLI, dashboard, wallet daemon</span></div>
+          <div class="stack-row"><span class="layer">app</span><span class="desc">Composition root — node, miner, CLI, wallet daemon</span></div>
           <div class="stack-row"><span class="layer">rpc</span><span class="desc">gRPC services and proxy, protobuf ↔ use cases</span></div>
           <div class="stack-row"><span class="layer">query</span><span class="desc">Read models for address, transaction, block and token views</span></div>
           <div class="stack-row"><span class="layer">net</span><span class="desc">P2P protocol, handshake, sync, compact blocks, peer scoring</span></div>
@@ -360,7 +361,7 @@
                 <tr><td>P2P</td><td class="num">19001</td></tr>
                 <tr><td>Public gRPC</td><td class="num">19009</td></tr>
                 <tr><td>Prometheus metrics</td><td class="num">9101</td></tr>
-                <tr><td>Read-only dashboard</td><td class="num">8080</td></tr>
+                <tr><td>Read-only explorer</td><td class="num">8080</td></tr>
               </tbody>
             </table>
           </div>
@@ -387,13 +388,14 @@ pip install -e .
 <span class="tok-com"># wallets and APIs</span>
 <span class="tok-cmd">qsc-cli --help</span>
 <span class="tok-cmd">qsc-walletd</span>
-<span class="tok-cmd">qsc-dashboard --rpc-port 19009 --port 8080</span></pre>
+<span class="tok-com"># API proxy</span>
+<span class="tok-cmd">qsc-grpcproxy</span></pre>
         </div>
       </div>
       <div class="container" style="margin-top:26px">
         <div class="callout reveal">
           <svg><use href="#i-book"/></svg>
-          <p><b>Read the full documentation.</b> Configuration, deployment, consensus rules and API references live in the repository's <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs directory</a>.</p>
+          <p><b>Read the full documentation.</b> Configuration, deployment, consensus rules and API references live in the repository's <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs directory</a>. The read-only QSC Explorer is a separate project that reads the public gRPC API.</p>
         </div>
       </div>
     </section>
