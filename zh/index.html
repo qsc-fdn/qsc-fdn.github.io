@@ -260,7 +260,7 @@
           <article class="card teal reveal" data-delay="2">
             <div class="feature-icon"><svg><use href="#i-vote"/></svg></div>
             <h3>权益证明共识</h3>
-            <p>链上验证者注册表、按权益加权的出块者轮换和三分之二最终性取代了高能耗的工作量证明——任何人都可以无需质押运行完整节点。</p>
+            <p>链上验证者注册表、按权益加权的出块者轮换和三分之二最终性取代了高能耗的工作量证明。提议轮次可避免出块者沉默导致链停滞；任何人都可以无需质押运行完整节点。</p>
           </article>
           <article class="card teal reveal" data-delay="3">
             <div class="feature-icon"><svg><use href="#i-lock"/></svg></div>
@@ -280,7 +280,7 @@
           <article class="card teal reveal" data-delay="3">
             <div class="feature-icon"><svg><use href="#i-gauge"/></svg></div>
             <h3>动态费用市场</h3>
-            <p>简化版 EIP-1559 按字节基础费用随区块饱满度调整，正确为大型后量子签名定价，并支付给出块者。</p>
+            <p>简化版 EIP-1559 按字节基础费用随区块饱满度调整，正确为大型后量子签名定价，并支付给出块者。卡住的交易可由支付高 10% 的同一 nonce 交易替换。</p>
           </article>
         </div>
       </div>
@@ -387,6 +387,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           </p>
           <ul class="check-list">
             <li><svg><use href="#i-check"/></svg><span><b>确定性出块者轮换。</b> 种子绑定链 ID、高度、父哈希和验证者集合，因此出块者无法通过反复尝试来操纵有利出块顺序。</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>活性回退而非停摆。</b> 若轮到的出块者保持沉默，出块权将按轮次移交给下一位签名者（最多 8 轮）；在 288 个区块窗口内未出块的验证者将不再计入最终性法定人数。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>证明者奖励按权益分配。</b> 出块者获得剩余部分及全部交易手续费，这些均由已提交的父区块状态重新计算。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>以真实惩罚保障经济安全。</b> 双重签名将罚没 100% 的已质押与解绑中权益；每个错过出块时隙将燃烧 100 QSC（质押的 10%）；提款需经过 14 天解绑期。</span></li>
           </ul>
@@ -527,7 +528,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
             <div class="marker">03</div>
             <div>
               <h3>质押绑定与最终性组件 <span class="pill active">进行中</span></h3>
-              <p>质押绑定、签名证明、持久化法定人数证书、2/3 权益最终性与罚没均已就位；参数治理与验证者操作仍待完善。</p>
+              <p>质押绑定、签名证明、持久化法定人数证书、2/3 权益最终性与罚没均已就位。链上策略记录现已治理签名方案的启用及其批准规则；验证者操作与更广泛的参数仍待完善。</p>
             </div>
           </div>
           <div class="road-item active reveal" data-delay="3">
@@ -557,6 +558,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           <ul class="check-list">
             <li><svg><use href="#i-terminal"/></svg><span><b>qsc-deploy</b> — 跨平台的 up / status / logs / down / reset。</span></li>
             <li><svg><use href="#i-wallet"/></svg><span><b>qsc-cli</b> — 后量子钱包、转账、代币与多签。</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>内置创世数据</b> — 固定的主网创世区块与启动验证者注册表随节点一同发布，因此新安装的节点从发布时的状态根开始。</span></li>
             <li><svg><use href="#i-server"/></svg><span><b>QSC Explorer</b> — 独立维护的只读区块浏览器，提供状态、区块与对等节点信息。</span></li>
           </ul>
           <div class="hero-cta" style="margin-top:28px;margin-bottom:0">

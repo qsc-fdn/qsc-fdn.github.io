@@ -151,6 +151,10 @@
             <p>出块者区块头、证明、交易和质押载荷都绑定到由创世区块推导出的链 ID，防止跨网络重放。</p>
           </div>
         </div>
+        <div class="callout reveal">
+          <svg><use href="#i-check"/></svg>
+          <p><b>签名方案按计划演进，而非临时替换。</b> 方案 ID 6–15 为日后采用保留；方案可以提前发布并在激活高度启用，退役在计划高度生效，而重新启用已退役方案需等待 40,000 个区块——是普通延迟的四倍。</p>
+        </div>
       </div>
     </section>
 
@@ -192,7 +196,7 @@
             <div class="icon"><svg><use href="#i-vote"/></svg></div>
             <span class="tag">步骤 01</span>
             <h3>提议</h3>
-            <p>按权益加权的出块者从父区块的验证者集合中确定性选出。签名的区块头承诺链 ID、高度与父哈希。</p>
+            <p>按权益加权的出块者从父区块的验证者集合中确定性选出。签名的区块头承诺链 ID、高度、父哈希与轮次，因此同一高度的两个提议不可能共享同一身份。</p>
           </article>
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-network"/></svg></div>
@@ -204,7 +208,7 @@
             <div class="icon"><svg><use href="#i-shield"/></svg></div>
             <span class="tag">步骤 03</span>
             <h3>最终确定</h3>
-            <p>达到三分之二权益法定人数后，证书将被持久化。重组无法回滚到已最终确定的高度，双重签名的密钥会立即被排除。</p>
+            <p>达到三分之二权益法定人数后，证书将被持久化。从第 2 个区块起，区块头以摘要形式承诺父区块的证书，证书字节随区块体传输；验证者超过 100 个时，由确定性、按权益抽取的 100 个签名者组成委员会。重组无法回滚到已最终确定的高度。</p>
           </article>
         </div>
         <div class="bench-wrap reveal" style="margin-top:26px">
@@ -217,6 +221,11 @@
               <tr><td>解绑期</td><td class="num">14 天</td><td>60 秒目标下 20,160 个区块</td></tr>
               <tr><td>双重签名惩罚</td><td class="num">100%</td><td>罚没已质押与解绑中的权益</td></tr>
               <tr><td>出块缺席惩罚</td><td class="num">100 QSC</td><td>每次错过时隙燃烧质押的 10%</td></tr>
+              <tr><td>验证者注册表</td><td class="num">1,024 个席位</td><td>每个席位 1,000 QSC 质押</td></tr>
+              <tr><td>提议轮次</td><td class="num">最多 8 轮</td><td>轮 0 出块者沉默时移交该高度</td></tr>
+              <tr><td>活性集合窗口</td><td class="num">288 个区块</td><td>沉默验证者不再计入法定人数</td></tr>
+              <tr><td>验证者退出延迟</td><td class="num">288 个区块</td><td>60 秒目标下约 5 小时</td></tr>
+              <tr><td>最终性证书</td><td class="num">有界</td><td>摘要入区块头、字节随区块体；超过 100 个验证者时由 100 个签名者组成的委员会签署</td></tr>
               <tr><td>证明者份额</td><td class="num">20%</td><td>按权益分配；出块者获得其余部分及手续费</td></tr>
             </tbody>
           </table>
@@ -240,6 +249,7 @@
             <li><svg><use href="#i-check"/></svg><span><b>159 个模块遵循分层契约</b> —— 跨越既定边界的导入会被 <code>tests/test_architecture.py</code> 拒绝。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>加密与 protobuf 是叶子层</b> ——它们不从应用层导入任何内容。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>共识变更始终保持门槛控制</b> ——升级有名称、按高度激活，若调度错误会明确失败。</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>治理刻意保持狭窄。</b> 链上策略记录可更改签名方案的启用及批准规则本身，按已质押权益加权；奖励、费用、供应量与状态布局仍属硬分叉范畴。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>创世数据属于发布数据。</b> 节点为所选网络加载随发布包提供的创世文件；被修改的 <code>genesis.yml</code> 会被拒绝，且加载的创世数据必须与编译内置的发布哈希匹配。</span></li>
           </ul>
           <div class="callout">
@@ -297,6 +307,10 @@
             </div>
           </div>
         </div>
+        <div class="callout reveal">
+          <svg><use href="#i-check"/></svg>
+          <p><b>恢复机制也是协议的一部分。</b> 若下载在 120 秒内没有应用任何区块，将从新的链比较重新开始；未最终确定的分叉分支只会在最终确定高度之上被放弃；当前最终性投票会重新发送给每个新对等节点，因此一次丢失的广播不会让区块差一票。</p>
+        </div>
       </div>
     </section>
 
@@ -311,6 +325,7 @@
           <div class="stack-row"><span class="layer">目标</span><span class="desc">区块大小上限（8–16 MiB）的一半</span></div>
           <div class="stack-row"><span class="layer">调整</span><span class="desc">下一基础费用按与目标距离的 1/8 调整</span></div>
           <div class="stack-row"><span class="layer">有效性</span><span class="desc">手续费 ≥ 基础费用 × 交易大小（含签名）</span></div>
+          <div class="stack-row"><span class="layer">替换</span><span class="desc">相同 nonce、手续费高 ≥10%，且每字节费用不降低</span></div>
           <div class="stack-row"><span class="layer">钱包</span><span class="desc">钱包守护进程在签名前自动提高费用</span></div>
           <div class="stack-row"><span class="layer">上限</span><span class="desc">base_fee_max = 10⁹ shor/字节（共识配置）</span></div>
         </div>
@@ -390,7 +405,7 @@ pip install -e .
       <div class="container" style="margin-top:26px">
         <div class="callout reveal">
           <svg><use href="#i-book"/></svg>
-          <p><b>阅读完整文档。</b> 配置、部署、共识规则和 API 参考位于仓库的 <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs 目录</a>. 只读 QSC Explorer 是独立项目，通过公共 gRPC API 读取链数据。</p>
+          <p><b>阅读完整文档。</b> 配置、部署、共识规则和 API 参考位于仓库的 <a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener" style="color:var(--gold)">docs 目录</a>. 固定的主网创世区块与启动验证者注册表已随发布包提供；只读 QSC Explorer 是独立项目，通过公共 gRPC API 读取链数据。</p>
         </div>
       </div>
     </section>
