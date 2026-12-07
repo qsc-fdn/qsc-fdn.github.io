@@ -202,8 +202,8 @@
           <span class="eyebrow">Tiered signatures</span>
           <h2 class="section-title">One chain. <span class="accent">Two signing tiers.</span></h2>
           <p class="section-lead">
-            QSC routes value by risk: critical assets use the strongest NIST hash-based
-            signature, while daily payments use compact, fast lattice signatures.
+            Choose per address: the strongest NIST hash-based signature for high-value
+            custody, or compact, fast lattice signatures for everyday payments.
           </p>
         </div>
         <div class="sig-grid">
@@ -226,7 +226,7 @@
               <li><span>Standard</span><b>FIPS 204</b></li>
               <li><span>Signature</span><b>~2,420 B</b></li>
               <li><span>Verify</span><b>~0.3 ms</b></li>
-              <li><span>Used for</span><b>Testnet &amp; daily use</b></li>
+              <li><span>Used for</span><b>Default for daily use</b></li>
             </ul>
           </article>
           <article class="sig-card reveal" data-delay="3">
@@ -279,7 +279,7 @@
           <article class="card teal reveal" data-delay="2">
             <div class="feature-icon"><svg><use href="#i-layers"/></svg></div>
             <h3>State roots &amp; light clients</h3>
-            <p>Account proofs, nullifier state and verified snapshots make headers-first sync and light-client verification possible.</p>
+            <p>Account proofs, verified snapshots and checkpoint-based bootstrap make headers-first sync and light-client verification possible.</p>
           </article>
           <article class="card teal reveal" data-delay="3">
             <div class="feature-icon"><svg><use href="#i-gauge"/></svg></div>
@@ -312,7 +312,7 @@
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-vote"/></svg></div>
             <h3>Stake to validate</h3>
-            <p><b>10,000 QSC bond.</b> Bonded validators are selected to propose, attest and count toward the two-thirds finality quorum. Rewards can go to a separate mining address: below the 10,000 QSC bond it auto-stakes via Mode 2 until the bond is reached.</p>
+            <p><b>1,000 QSC bond.</b> Bonded validators are selected to propose, attest and count toward the two-thirds finality quorum. Rewards can go to a separate mining address: below the 1,000 QSC bond it auto-stakes via Mode 2 until the bond is reached.</p>
           </article>
           <article class="card teal reveal" data-delay="2">
             <div class="icon"><svg><use href="#i-bolt"/></svg></div>
@@ -341,7 +341,7 @@
               <button class="copy-btn" type="button">Copy</button>
             </div>
             <pre><span class="tok-com"># mainnet full node: sync, verify, relay</span>
-<span class="tok-cmd">qsc-node</span> --qrldir ~/.qsc
+<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc
 
 <span class="tok-com"># or run it with Docker</span>
 <span class="tok-cmd">qsc-deploy</span> up</pre>
@@ -352,8 +352,8 @@
               <span class="title">2 · Staking validator</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><span class="tok-com"># 1) bond 10,000 QSC</span>
-<span class="tok-cmd">qsc-cli</span> tx_stake --src Q&lt;address&gt; --amount 10000 --fee 0.000001
+            <pre><span class="tok-com"># 1) bond 1,000 QSC</span>
+<span class="tok-cmd">qsc-cli</span> tx_stake --src Q&lt;address&gt; --amount 1000 --fee 0.000001
 
 <span class="tok-com"># 2) ~/.qsc/config.yml</span>
 pos_enabled: true
@@ -367,7 +367,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
 
 <span class="tok-com"># 3) start the proposer</span>
 <span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;address&gt;</pre>
-            <p class="run-note">Requires a 10,000 QSC bond and a proposer key. Earns the proposer and attester share.</p>
+            <p class="run-note">Requires a 1,000 QSC bond and a proposer key. Earns the proposer and attester share.</p>
           </article>
           <article class="code-card reveal" data-delay="2">
             <div class="code-head">
@@ -377,9 +377,9 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
             <pre><span class="tok-com"># staked proposer + separate reward address</span>
 <span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;reward-address&gt;
 
-<span class="tok-com"># the reward address may start below 10,000 QSC</span>
+<span class="tok-com"># the reward address may start below 1,000 QSC</span>
 <span class="tok-com"># its share auto-stakes (Mode 2) until the bond is reached</span></pre>
-            <p class="run-note">The proposer key must be staked. The mining address can start with 0 QSC; its proposer share accrues in the pending pool and auto-stakes via Mode 2 until it reaches the 10,000 QSC bond.</p>
+            <p class="run-note">The proposer key must be staked. The mining address can start with 0 QSC; its proposer share accrues in the pending pool and auto-stakes via Mode 2 until it reaches the 1,000 QSC bond.</p>
           </article>
         </div>
       </div>
@@ -398,13 +398,13 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           <ul class="check-list">
             <li><svg><use href="#i-check"/></svg><span><b>Deterministic proposer rotation.</b> The seed binds chain ID, height, parent hash and the validator set, so proposers cannot grind for favourable turns.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Attester rewards split by stake.</b> The proposer earns the remainder plus all transaction fees, recomputed from committed parent state.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Economic security with real penalties.</b> Equivocation slashes 100% of bonded and unbonding stake; withdrawals wait through a 14-day unbonding period.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Economic security with real penalties.</b> Equivocation slashes 100% of bonded and unbonding stake, and a missed slot burns 100 QSC (10% of the bond); withdrawals wait through a 14-day unbonding period.</span></li>
           </ul>
         </div>
         <div class="reveal" data-delay="1">
           <div class="glass" style="padding:26px">
             <div class="consensus-grid" style="margin-top:0">
-              <div class="mini-stat"><div class="value">10,000 QSC</div><div class="label">Minimum stake to propose</div></div>
+              <div class="mini-stat"><div class="value">1,000 QSC</div><div class="label">Minimum stake to propose</div></div>
               <div class="mini-stat"><div class="value">2/3</div><div class="label">Stake-weighted finality</div></div>
               <div class="mini-stat"><div class="value">100%</div><div class="label">Slashing for equivocation</div></div>
               <div class="mini-stat"><div class="value">14 days</div><div class="label">Unbonding period</div></div>
@@ -434,7 +434,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
               <tr><td>Consensus</td><td class="best">Deterministic PoS + 2/3 finality</td><td>PoS (128-slot epochs)</td><td>PoW (BTC) / PoS (ETH)</td></tr>
               <tr><td>Finality</td><td class="best">Explicit 2/3, per block</td><td>Epoch finality (~4–6 h)</td><td>Probabilistic (BTC) / epoch finality (ETH)</td></tr>
               <tr><td>Smart contracts</td><td class="best">No EVM; focused on secure value transfer</td><td>EVM-derived ZVM + Hyperion Solidity</td><td>Limited scripting (BTC) / EVM (ETH)</td></tr>
-              <tr><td>Node operation</td><td class="best">Permissionless node; 10,000 QSC to validate</td><td>PoS validator / beacon node</td><td>Full node; mining/staking rules vary</td></tr>
+              <tr><td>Node operation</td><td class="best">Permissionless node; 1,000 QSC to validate</td><td>PoS validator / beacon node</td><td>Full node; mining/staking rules vary</td></tr>
               <tr><td>Energy</td><td class="best">CPU-friendly PoS; no ASIC race</td><td>PoS</td><td>PoW (BTC) / PoS (ETH)</td></tr>
               <tr><td>Quantum-safe transport</td><td class="best">Falcon-1024 + ML-KEM-1024, required</td><td>Not publicly documented</td><td>Classical</td></tr>
             </tbody>
@@ -526,32 +526,32 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
               <p>Per-byte EIP-1559-lite base fee in the header, adjusted by parent block fullness and paid to the proposer.</p>
             </div>
           </div>
-          <div class="road-item active reveal" data-delay="1">
+          <div class="road-item done reveal" data-delay="1">
             <div class="marker">02</div>
             <div>
-              <h3>State roots, Merkle proofs &amp; snapshots <span class="pill active">In progress</span></h3>
-              <p>Persistent state tree, account proofs, verified snapshot export/import and checkpoint-based bootstrap for fast sync.</p>
+              <h3>State roots, Merkle proofs &amp; snapshots <span class="pill done">Shipped</span></h3>
+              <p>Persistent state tree, account proofs, verified snapshot export/import and checkpoint-based bootstrap are in place.</p>
             </div>
           </div>
           <div class="road-item active reveal" data-delay="2">
             <div class="marker">03</div>
             <div>
               <h3>Bonded staking &amp; finality gadget <span class="pill active">In progress</span></h3>
-              <p>Signed attestation votes, persisted quorum certificates, 2/3 stake finality, slashing and validator operations.</p>
+              <p>Bonded staking, signed attestations, persisted quorum certificates, 2/3 stake finality and slashing are in place; parameter governance and validator operations remain.</p>
             </div>
           </div>
           <div class="road-item active reveal" data-delay="3">
             <div class="marker">04</div>
             <div>
               <h3>P2P modernization <span class="pill active">In progress</span></h3>
-              <p>Compact block relay, headers-first sync, peer scoring and, on the horizon, libp2p / QUIC with hybrid ML-KEM transport.</p>
+              <p>Compact block relay, pipelined header-hash sync, peer scoring and checkpoint snapshots are in place; full headers-first streaming and libp2p / QUIC remain.</p>
             </div>
           </div>
-          <div class="road-item reveal" data-delay="4">
+          <div class="road-item active reveal" data-delay="4">
             <div class="marker">05</div>
             <div>
-              <h3>PQ key lifecycle &amp; aggregation <span class="pill next">Next</span></h3>
-              <p>On-chain rotation and recovery policies, plus succinct aggregation of finality votes to cut certificate size.</p>
+              <h3>PQ key lifecycle &amp; aggregation <span class="pill active">In progress</span></h3>
+              <p>Key-health reporting and bounded finality certificates are in place; on-chain rotation/recovery and succinct vote aggregation remain.</p>
             </div>
           </div>
         </div>
@@ -567,7 +567,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           <ul class="check-list">
             <li><svg><use href="#i-terminal"/></svg><span><b>qsc-deploy</b> — cross-platform up / status / logs / down / reset.</span></li>
             <li><svg><use href="#i-wallet"/></svg><span><b>qsc-cli</b> — post-quantum wallets, transfers, tokens and multi-sig.</span></li>
-            <li><svg><use href="#i-server"/></svg><span><b>qsc-dashboard</b> — read-only explorer with status, blocks and peers.</span></li>
+            <li><svg><use href="#i-server"/></svg><span><b>QSC Explorer</b> — read-only explorer, maintained as a separate project, with status, blocks and peers.</span></li>
           </ul>
           <div class="hero-cta" style="margin-top:28px;margin-bottom:0">
             <a class="btn btn-primary" href="technology.html#quickstart">Quick start guide <svg><use href="#i-arrow"/></svg></a>
