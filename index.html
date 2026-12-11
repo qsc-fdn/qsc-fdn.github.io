@@ -397,10 +397,11 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
             weight, and blocks become final once two thirds of stake attests.
           </p>
           <ul class="check-list">
-            <li><svg><use href="#i-check"/></svg><span><b>Deterministic proposer rotation.</b> The seed binds chain ID, height, parent hash and the validator set, so proposers cannot grind for favourable turns.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Liveness instead of a halt.</b> If the scheduled proposer stays silent, the right to propose moves to the next signer in rounds up to 8, and a validator idle for a 288-block window stops counting toward the finality quorum.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Attester rewards split by stake.</b> The proposer earns the remainder plus all transaction fees, recomputed from committed parent state.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Economic security with real penalties.</b> Equivocation slashes 100% of bonded and unbonding stake, and a missed slot burns 100 QSC (10% of the bond); withdrawals wait through a 14-day unbonding period.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Deterministic proposer rotation.</b> The draw is seeded by a block hash buried eight blocks deep in each 288-block epoch, plus the height and the validator set, so a proposer cannot grind for favourable turns.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Liveness instead of a halt.</b> If the scheduled proposer stays silent, the right to propose moves to the next signer in rounds up to 64, and a validator idle for a 288-block window stops counting toward the finality quorum.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Attester rewards split by stake.</b> The proposer earns the remainder plus all transaction fees, recomputed from committed parent state. A validator's share also covers the stake delegated to it: it keeps a 10% commission and pays the rest to its delegators.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Delegation without custody.</b> Any holder can delegate to a registered validator. The coin stays staked on the delegator's own account and only its weight is added to the validator, so a validator's liveness penalty and slashing never touch delegated stake.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Economic security with real penalties.</b> Equivocation slashes 100% of bonded and unbonding stake, and every height a validator was due to propose and did not burns 100 QSC (10% of the minimum bond), charged at most once per 288-block window; withdrawals wait through a 14-day unbonding period.</span></li>
           </ul>
         </div>
         <div class="reveal" data-delay="1">
@@ -539,7 +540,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
             <div class="marker">03</div>
             <div>
               <h3>Bonded staking &amp; finality gadget <span class="pill active">In progress</span></h3>
-              <p>Bonded staking, signed attestations, persisted quorum certificates, 2/3 stake finality and slashing are in place. An on-chain policy record now governs signature-scheme enablement and its own approval rule; validator operations and broader parameters remain.</p>
+              <p>Bonded staking, signed attestations, persisted quorum certificates, 2/3 stake finality, slashing and stake delegation to validators are in place. An on-chain policy record now governs signature-scheme enablement and its own approval rule; validator operations and broader parameters remain.</p>
             </div>
           </div>
           <div class="road-item active reveal" data-delay="3">
