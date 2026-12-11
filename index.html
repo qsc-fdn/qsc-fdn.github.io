@@ -338,47 +338,35 @@
         <div class="run-stack">
           <article class="code-card reveal">
             <div class="code-head">
-              <span class="title">1 · Normal node</span>
+              <span class="title">1 · Follower (full node)</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><span class="tok-com"># mainnet full node: sync, verify, relay</span>
-<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc
+            <pre><span class="tok-com"># follower: sync, verify, serve the public API; no key</span>
+<span class="tok-cmd">qsc-run-node</span> --role follower
 
 <span class="tok-com"># or run it with Docker</span>
 <span class="tok-cmd">qsc-deploy</span> up</pre>
-            <p class="run-note">Permissionless. No stake and no block rewards.</p>
+            <p class="run-note">Permissionless. No key, no stake and no block rewards. The command writes config.yml and the P2P identity, then starts the node; add the fingerprint it prints to p2p_pq_trusted_identities on every peer, or the peers drop the node.</p>
           </article>
           <article class="code-card reveal" data-delay="1">
             <div class="code-head">
               <span class="title">2 · Staking validator</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><span class="tok-com"># 1) register the key: the 1,000 QSC bond becomes its stake</span>
-<span class="tok-cmd">qsc-cli</span> tx_register_validator --proposer-key validator-0.json --key-id validator-0 --fee 0
+            <pre><span class="tok-com"># 1) write the key and config.yml; it prints the address to fund</span>
+<span class="tok-cmd">qsc-run-node</span> --role validator --no-start
 
-<span class="tok-com"># 2) ~/.qsc/config.yml (the node ships the bootstrap registry)</span>
-pos_enabled: true
-pos_proposer_id: validator-0
-pos_proposer_key: /etc/qsc/validator-0.json
-
-<span class="tok-com"># 3) propose blocks and sign finality votes</span>
-<span class="tok-cmd">qsc-node</span> --mining --finality-key /etc/qsc/validator-0.json</pre>
-            <p class="run-note">Registration needs 1,000 QSC of spendable balance, and the bond becomes the validator's stake. Do not list validators in config.yml: the packaged registry is committed by the genesis root. One key file with key_id, algorithm, public_key and secret_key serves as both the proposer and the finality key; keep it mode 0600.</p>
+<span class="tok-com"># 2) once 1,000 QSC is there, register, then start</span>
+<span class="tok-cmd">qsc-run-node</span> --role validator --register --force</pre>
+            <p class="run-note">The 1,000 QSC bond must be spendable on the printed address before step 2, and it becomes the validator's stake. --force reuses the key and rewrites config.yml, so one key file mines blocks and signs finality votes; keep it mode 0600. Do not list validators in config.yml: the packaged registry is committed by the genesis root.</p>
           </article>
           <article class="code-card reveal" data-delay="2">
             <div class="code-head">
               <span class="title">3 · Attester</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><span class="tok-com"># 1) run a node; no bond and no balance needed</span>
-<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester
-
-<span class="tok-com"># 2) register the attester key; no bond and no voucher</span>
-<span class="tok-cmd">qsc-cli</span> tx_register_validator --proposer-key attester-0.json \
-  --key-id attester-0 --attester --fee 0
-
-<span class="tok-com"># 3) restart it to sign finality votes</span>
-<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester --finality-key attester-0.json</pre>
+            <pre><span class="tok-com"># one command: free key, no bond and no balance, then start</span>
+<span class="tok-cmd">qsc-run-node</span> --role attester --register</pre>
             <p class="run-note">An attester holds no coin and cannot propose. It signs finality votes with zero weight, and a block pays it an equal share of the attester slice: 25% of the attester pool, about 5% of the block reward. It registers on its own signature: no bond, no voucher, no deposit. The chain allows 64 bond-free attesters and one node per IP address; a full tier rejects the transaction.</p>
           </article>
         </div>

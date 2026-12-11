@@ -330,47 +330,35 @@
         <div class="run-stack">
           <article class="code-card reveal">
             <div class="code-head">
-              <span class="title">1 · 普通节点</span>
+              <span class="title">1 · 跟随节点（Follower）</span>
               <button class="copy-btn" type="button">复制</button>
             </div>
-            <pre><span class="tok-com"># 主网完整节点：同步、验证、转发</span>
-<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc
+            <pre><span class="tok-com"># 跟随节点：同步、验证、提供公共 API；无需密钥</span>
+<span class="tok-cmd">qsc-run-node</span> --role follower
 
 <span class="tok-com"># 或使用 Docker</span>
 <span class="tok-cmd">qsc-deploy</span> up</pre>
-            <p class="run-note">无需许可。无需质押，也没有出块奖励。</p>
+            <p class="run-note">无需许可。无需密钥、无需质押，也没有出块奖励。该命令会写入 config.yml 与 P2P 身份，然后启动节点；请把它打印的身份指纹加入每个对等节点的 p2p_pq_trusted_identities，否则握手时会被断开。</p>
           </article>
           <article class="code-card reveal" data-delay="1">
             <div class="code-head">
               <span class="title">2 · 质押验证者</span>
               <button class="copy-btn" type="button">复制</button>
             </div>
-            <pre><span class="tok-com"># 1) 注册密钥：1,000 QSC 注册质押随即成为其权益</span>
-<span class="tok-cmd">qsc-cli</span> tx_register_validator --proposer-key validator-0.json --key-id validator-0 --fee 0
+            <pre><span class="tok-com"># 1) 写入密钥与 config.yml；命令会打印需要注资的地址</span>
+<span class="tok-cmd">qsc-run-node</span> --role validator --no-start
 
-<span class="tok-com"># 2) ~/.qsc/config.yml（节点已自带引导注册表）</span>
-pos_enabled: true
-pos_proposer_id: validator-0
-pos_proposer_key: /etc/qsc/validator-0.json
-
-<span class="tok-com"># 3) 出块并签署最终性投票</span>
-<span class="tok-cmd">qsc-node</span> --mining --finality-key /etc/qsc/validator-0.json</pre>
-            <p class="run-note">注册需要账户中有 1,000 QSC 可用余额，该质押随即成为验证者的权益。不要在 config.yml 中列出验证者：节点自带的注册表由创世状态根承诺。同一个包含 key_id、algorithm、public_key 和 secret_key 的密钥文件同时用于出块和最终性签名；请保持 0600 权限。</p>
+<span class="tok-com"># 2) 地址收到 1,000 QSC 后注册，然后启动</span>
+<span class="tok-cmd">qsc-run-node</span> --role validator --register --force</pre>
+            <p class="run-note">第 2 步之前，打印的地址中需有 1,000 QSC 可用余额，该质押随即成为验证者的权益。--force 会复用密钥并重写 config.yml，因此同一个密钥文件既出块又签署最终性投票；请保持 0600 权限。不要在 config.yml 中列出验证者：节点自带的注册表由创世状态根承诺。</p>
           </article>
           <article class="code-card reveal" data-delay="2">
             <div class="code-head">
               <span class="title">3 · 证明者（Attester）</span>
               <button class="copy-btn" type="button">复制</button>
             </div>
-            <pre><span class="tok-com"># 1) 先运行节点；无需质押，也无需余额</span>
-<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester
-
-<span class="tok-com"># 2) 注册证明者密钥；无需质押，也无需担保</span>
-<span class="tok-cmd">qsc-cli</span> tx_register_validator --proposer-key attester-0.json \
-  --key-id attester-0 --attester --fee 0
-
-<span class="tok-com"># 3) 重启节点以签署最终性投票</span>
-<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester --finality-key attester-0.json</pre>
+            <pre><span class="tok-com"># 一条命令：免费密钥，无需质押和余额，随后启动</span>
+<span class="tok-cmd">qsc-run-node</span> --role attester --register</pre>
             <p class="run-note">证明者没有代币，也不能出块。它以零权重签署最终性投票；区块会向它支付证明者池的等份：该池的 25%，约为区块奖励的 5%。它凭自己的签名注册：无需质押、无需担保、无需押金。链上允许 64 个免质押证明者，且每个 IP 地址只能有一个节点；名额满时交易会被拒绝。</p>
           </article>
         </div>
