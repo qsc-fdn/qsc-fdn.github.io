@@ -392,11 +392,12 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           <span class="eyebrow">Consensus &amp; finality</span>
           <h2 class="section-title">Secured by stake, finalized by quorum.</h2>
           <p class="section-lead">
-            QSC replaces Proof-of-Work with deterministic Proof-of-Stake. Anyone can run a
-            full node without staking; proposers are selected from bonded validators by stake
-            weight, and blocks become final once two thirds of stake attests.
+            QSC replaces Proof-of-Work with Bonded Draw Proof-of-Stake (BDPoS). Anyone can
+            run a full node without staking; proposers are drawn from bonded validators by
+            stake weight, and blocks become final once two thirds of stake attests.
           </p>
           <ul class="check-list">
+            <li><svg><use href="#i-check"/></svg><span><b>Bonded Draw Proof-of-Stake (BDPoS).</b> Our name for this design: one bond buys one registry slot, and a stake-weighted draw gives each height's turn. No vote elects a producer set.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Deterministic proposer rotation.</b> The draw is seeded by a block hash buried eight blocks deep in each 288-block epoch, plus the height and the validator set, so a proposer cannot grind for favourable turns.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Liveness instead of a halt.</b> If the scheduled proposer stays silent, the right to propose moves to the next signer in rounds up to 64, and a validator idle for a 288-block window stops counting toward the finality quorum.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Attester rewards split by stake.</b> The proposer earns the remainder plus all transaction fees, recomputed from committed parent state. A validator's share also covers the stake delegated to it: it keeps a 10% commission and pays the rest to its delegators.</span></li>
@@ -434,7 +435,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
             <tbody>
               <tr><td>Signatures</td><td class="best">Stateless SLH-DSA + ML-DSA (tiered)</td><td>ML-DSA (FIPS 204)</td><td>ECDSA — not quantum-safe</td></tr>
               <tr><td>Key management</td><td class="best">64-byte stateless address; no OTS index</td><td>EVM-style accounts + ML-DSA</td><td>Single ECDSA key</td></tr>
-              <tr><td>Consensus</td><td class="best">Deterministic PoS + 2/3 finality</td><td>PoS (128-slot epochs)</td><td>PoW (BTC) / PoS (ETH)</td></tr>
+              <tr><td>Consensus</td><td class="best">BDPoS (bonded draw PoS) + 2/3 finality</td><td>PoS (128-slot epochs)</td><td>PoW (BTC) / PoS (ETH)</td></tr>
               <tr><td>Finality</td><td class="best">Explicit 2/3, per block</td><td>Epoch finality (~4–6 h)</td><td>Probabilistic (BTC) / epoch finality (ETH)</td></tr>
               <tr><td>Smart contracts</td><td class="best">No EVM; focused on secure value transfer</td><td>EVM-derived ZVM + Hyperion Solidity</td><td>Limited scripting (BTC) / EVM (ETH)</td></tr>
               <tr><td>Node operation</td><td class="best">Permissionless node; 1,000 QSC to validate</td><td>PoS validator / beacon node</td><td>Full node; mining/staking rules vary</td></tr>

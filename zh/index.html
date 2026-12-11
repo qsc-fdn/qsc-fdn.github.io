@@ -384,9 +384,10 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
           <span class="eyebrow">共识与最终性</span>
           <h2 class="section-title">由权益保障，由法定人数最终确定。</h2>
           <p class="section-lead">
-            QSC 以确定性权益证明取代工作量证明。任何人都可以无需质押运行完整节点；出块者按权益权重从已质押验证者中选出，一旦三分之二权益完成证明，区块即最终确定。
+            QSC 以绑定抽取权益证明（BDPoS，Bonded Draw Proof-of-Stake）取代工作量证明。任何人都可以无需质押运行完整节点；出块者按权益权重从已质押验证者中抽取，一旦三分之二权益完成证明，区块即最终确定。
           </p>
           <ul class="check-list">
+            <li><svg><use href="#i-check"/></svg><span><b>绑定抽取权益证明（BDPoS）。</b> 这是我们对这一设计的命名：一份质押买一个注册表席位，按权益加权的抽取决定每个高度的出块者。没有任何投票选出出块者集合。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>确定性出块者轮换。</b> 抽取种子来自每个 288 区块周期内埋入 8 个区块深的区块哈希，再加上高度与验证者集合，因此出块者无法通过反复尝试来操纵有利出块顺序。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>活性回退而非停摆。</b> 若轮到的出块者保持沉默，出块权将按轮次移交给下一位签名者（最多 64 轮）；在 288 个区块窗口内未出块的验证者将不再计入最终性法定人数。</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>证明者奖励按权益分配。</b> 出块者获得剩余部分及全部交易手续费，这些均由已提交的父区块状态重新计算。验证者的份额也涵盖委托给它的权益：它保留 10% 佣金，其余按比例支付给委托人。</span></li>
@@ -424,7 +425,7 @@ pos_proposer_key: /etc/qsc/pos-proposer.json
             <tbody>
               <tr><td>签名</td><td class="best">无状态 SLH-DSA + ML-DSA（分层）</td><td>ML-DSA（FIPS 204）</td><td>ECDSA——非量子安全</td></tr>
               <tr><td>密钥管理</td><td class="best">64 字节无状态地址；无 OTS 索引</td><td>EVM 风格账户 + ML-DSA</td><td>单一 ECDSA 密钥</td></tr>
-              <tr><td>共识</td><td class="best">确定性 PoS + 2/3 最终性</td><td>PoS（128 槽位/纪元）</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
+              <tr><td>共识</td><td class="best">BDPoS（绑定抽取 PoS）+ 2/3 最终性</td><td>PoS（128 槽位/纪元）</td><td>PoW（BTC）/ PoS（ETH）</td></tr>
               <tr><td>最终性</td><td class="best">明确的 2/3 最终性，逐块确认</td><td>纪元最终性（约 4–6 小时）</td><td>概率性（BTC）/ 纪元最终性（ETH）</td></tr>
               <tr><td>智能合约</td><td class="best">无 EVM；专注于安全价值转移</td><td>EVM 衍生 ZVM + Hyperion Solidity</td><td>有限脚本（BTC）/ EVM（ETH）</td></tr>
               <tr><td>节点运行</td><td class="best">无许可节点；1,000 QSC 可验证</td><td>PoS 验证者 / 信标节点</td><td>完整节点；挖矿/质押规则各异</td></tr>
