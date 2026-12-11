@@ -333,7 +333,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Run it</span>
           <h2 class="section-title">Choose your role.</h2>
-          <p class="section-lead">The same QSC node binary supports three participation modes. Only the staking role needs a bond and a proposer key.</p>
+          <p class="section-lead">The same QSC node binary supports three roles: a full node, a validator and an attester. Only the validator needs a bond and a proposer key.</p>
         </div>
         <div class="run-stack">
           <article class="code-card reveal">
@@ -353,34 +353,33 @@
               <span class="title">2 · Staking validator</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><span class="tok-com"># 1) bond 1,000 QSC</span>
-<span class="tok-cmd">qsc-cli</span> tx_stake --src Q&lt;address&gt; --amount 1000 --fee 0.000001
+            <pre><span class="tok-com"># 1) register the key: the 1,000 QSC bond becomes its stake</span>
+<span class="tok-cmd">qsc-cli</span> tx_register_validator --proposer-key validator-0.json --key-id validator-0 --fee 0
 
-<span class="tok-com"># 2) ~/.qsc/config.yml</span>
+<span class="tok-com"># 2) ~/.qsc/config.yml (the node ships the bootstrap registry)</span>
 pos_enabled: true
-pos_validators:
-  - key_id: validator-0
-    address: "Q..."
-    public_key: "&lt;hex&gt;"
-    algorithm: ml_dsa_44
 pos_proposer_id: validator-0
-pos_proposer_key: /etc/qsc/pos-proposer.json
+pos_proposer_key: /etc/qsc/validator-0.json
 
-<span class="tok-com"># 3) start the proposer</span>
-<span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;address&gt;</pre>
-            <p class="run-note">Requires a 1,000 QSC bond and a proposer key. Earns the proposer and attester share.</p>
+<span class="tok-com"># 3) propose blocks and sign finality votes</span>
+<span class="tok-cmd">qsc-node</span> --mining --finality-key /etc/qsc/validator-0.json</pre>
+            <p class="run-note">Registration needs 1,000 QSC of spendable balance, and the bond becomes the validator's stake. Do not list validators in config.yml: the packaged registry is committed by the genesis root. One key file with key_id, algorithm, public_key and secret_key serves as both the proposer and the finality key; keep it mode 0600.</p>
           </article>
           <article class="code-card reveal" data-delay="2">
             <div class="code-head">
-              <span class="title">3 · Green mining node (Mode 2)</span>
+              <span class="title">3 · Attester</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><span class="tok-com"># staked proposer + separate reward address</span>
-<span class="tok-cmd">qsc-node</span> --mining --miningAddress Q&lt;reward-address&gt;
+            <pre><span class="tok-com"># 1) run a node; no bond and no balance needed</span>
+<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester
 
-<span class="tok-com"># the reward address may start below 1,000 QSC</span>
-<span class="tok-com"># its share auto-stakes (Mode 2) until the bond is reached</span></pre>
-            <p class="run-note">The proposer key must be staked. The mining address can start with 0 QSC; its proposer share accrues in the pending pool and auto-stakes via Mode 2 until it reaches the 1,000 QSC bond.</p>
+<span class="tok-com"># 2) register the attester key, vouched by a bonded validator</span>
+<span class="tok-cmd">qsc-cli</span> tx_register_validator --proposer-key attester-0.json \
+  --key-id attester-0 --attester --voucher-key-id validator-0 --fee 0
+
+<span class="tok-com"># 3) restart it to sign finality votes</span>
+<span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester --finality-key attester-0.json</pre>
+            <p class="run-note">An attester holds no coin and cannot propose. It signs finality votes with zero weight, and a block pays it an equal share of the attester slice: 25% of the attester pool, about 5% of the block reward. One bonded validator vouches for two attester keys; the first slot is free, the second holds a 50 QSC deposit.</p>
           </article>
         </div>
       </div>
