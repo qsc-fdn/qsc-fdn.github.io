@@ -367,7 +367,7 @@
             </div>
             <pre><span class="tok-com"># one command: free key, no bond and no balance, then start</span>
 <span class="tok-cmd">qsc-run-node</span> --role attester --register</pre>
-            <p class="run-note">An attester holds no coin and cannot propose. It signs finality votes with zero weight, and a block pays it an equal share of the attester slice: 25% of the attester pool, about 5% of the block reward. It registers on its own signature: no bond, no voucher, no deposit. The chain allows 64 bond-free attesters and one node per IP address; a full tier rejects the transaction.</p>
+            <p class="run-note">An attester holds no coin and cannot propose. It signs finality votes with zero weight, and a block pays it an equal share of the attester slice: 25% of the attester pool, about 5% of the block reward. It registers on its own signature: no bond, no voucher, no deposit. The chain allows 64 bond-free attesters and one node per IP address; a full tier rejects the transaction, and a slot returns when its key exits or is slashed.</p>
           </article>
         </div>
       </div>
