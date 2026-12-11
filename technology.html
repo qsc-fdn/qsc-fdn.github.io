@@ -236,7 +236,7 @@
         </div>
         <div class="callout reveal">
           <svg><use href="#i-check"/></svg>
-          <p><b>Mode 2 rewards.</b> The coinbase pays the configured mining address, which may be separate from the staked proposer. If it holds less than 1,000 QSC, its proposer share accrues in a pending pool and auto-stakes until the bond is reached.</p>
+          <p><b>Mode 2 rewards.</b> The coinbase pays the configured mining address, which may be separate from the staked proposer. While that address has less than 1,000 QSC staked, its share collects in a pending pool. The pool is not spendable: on the block where it reaches 1,000 QSC the chain stakes all of it at once, and the address is then Mode 1. Proposing still needs a staked validator key.</p>
         </div>
         <div class="callout reveal">
           <svg><use href="#i-coins"/></svg>
