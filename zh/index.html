@@ -359,7 +359,7 @@
             </div>
             <pre><span class="tok-com"># 一条命令：免费密钥，无需质押和余额，随后启动</span>
 <span class="tok-cmd">qsc-run-node</span> --role attester --register</pre>
-            <p class="run-note">Attester 没有代币，也不能出块。它以零权重签署最终性投票；区块会向它支付 Attester 池的等份：该池的 25%，约为区块奖励的 5%。它凭自己的签名注册：无需质押、无需担保、无需押金。链上允许 64 个免质押 Attester，且每个 IP 地址只能有一个节点；名额满时交易会被拒绝。</p>
+            <p class="run-note">Attester 没有代币，也不能出块。它以零权重签署最终性投票；区块会向它支付 Attester 池的等份：该池的 25%，约为区块奖励的 5%。它凭自己的签名注册：无需质押、无需担保、无需押金。链上允许 64 个免质押 Attester，且每个 IP 地址只能有一个节点；名额满时交易会被拒绝。密钥退出或被罚没时，名额会回收。</p>
           </article>
         </div>
       </div>
