@@ -197,7 +197,7 @@
             <div class="icon"><svg><use href="#i-vote"/></svg></div>
             <span class="tag">步骤 01</span>
             <h3>提议</h3>
-            <p>按权益加权的出块者从父区块的验证者集合中确定性选出。签名的区块头承诺链 ID、高度、父哈希与轮次，因此同一高度的两个提议不可能共享同一身份。</p>
+            <p>出块者从父区块的验证者集合中确定性选出，权重为验证者自有的质押加上委托给它的权益。签名的区块头承诺链 ID、高度、父哈希与轮次，因此同一高度的两个提议不可能共享同一身份。</p>
           </article>
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-network"/></svg></div>
@@ -221,9 +221,11 @@
               <tr><td>最终性法定人数</td><td class="num">三分之二权益</td><td>从被投票区块的状态根读取</td></tr>
               <tr><td>解绑期</td><td class="num">14 天</td><td>60 秒目标下 20,160 个区块</td></tr>
               <tr><td>双重签名惩罚</td><td class="num">100%</td><td>罚没已质押与解绑中的权益</td></tr>
-              <tr><td>出块缺席惩罚</td><td class="num">100 QSC</td><td>每次错过时隙燃烧质押的 10%</td></tr>
+              <tr><td>出块缺席惩罚</td><td class="num">100 QSC</td><td>每错过一个高度燃烧最低质押的 10%，每个 288 区块窗口最多收取一次</td></tr>
               <tr><td>验证者注册表</td><td class="num">1,024 个席位</td><td>每个席位 1,000 QSC 质押</td></tr>
-              <tr><td>提议轮次</td><td class="num">最多 8 轮</td><td>轮 0 出块者沉默时移交该高度</td></tr>
+              <tr><td>权益委托</td><td class="num">1,024 条记录</td><td>委托的权益增加权重；代币留在委托人账户</td></tr>
+              <tr><td>委托佣金</td><td class="num">10%</td><td>验证者从其证明者份额中保留；其余按比例支付给委托人</td></tr>
+              <tr><td>提议轮次</td><td class="num">最多 64 轮</td><td>轮 0 出块者沉默时移交该高度</td></tr>
               <tr><td>活性集合窗口</td><td class="num">288 个区块</td><td>沉默验证者不再计入法定人数</td></tr>
               <tr><td>验证者退出延迟</td><td class="num">288 个区块</td><td>60 秒目标下约 5 小时</td></tr>
               <tr><td>最终性证书</td><td class="num">有界</td><td>摘要入区块头、字节随区块体；超过 100 个验证者时由 100 个签名者组成的委员会签署</td></tr>
@@ -234,6 +236,10 @@
         <div class="callout reveal">
           <svg><use href="#i-check"/></svg>
           <p><b>Mode 2 奖励。</b> coinbase 支付给配置的挖矿地址，该地址可以与已质押出块者分离。若其持有低于 1,000 QSC，其出块者份额会累积在待处理池中，并自动质押直至达到质押门槛。</p>
+        </div>
+        <div class="callout reveal">
+          <svg><use href="#i-coins"/></svg>
+          <p><b>是委托，不是选举。</b> 没有投票选出出块者集合：任何持有 1,000 QSC 质押的密钥都可以出块。委托是让一个持有者的权益支撑另一个验证者权重的唯一方式。委托人把代币质押到自己的账户，并指定一个已注册的验证者；该验证者在出块抽取和最终性法定人数中的权重随即包含委托的金额，而代币始终留在委托人账户中，也不会因验证者的过错被罚没。验证者对委托权益所赢得的证明者份额保留 10% 佣金，其余按比例支付，作为额外的 coinbase 条目，由每个节点从已提交状态重新计算。</p>
         </div>
       </div>
     </section>
