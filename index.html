@@ -373,13 +373,13 @@ pos_proposer_key: /etc/qsc/validator-0.json
             <pre><span class="tok-com"># 1) run a node; no bond and no balance needed</span>
 <span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester
 
-<span class="tok-com"># 2) register the attester key, vouched by a bonded validator</span>
+<span class="tok-com"># 2) register the attester key; no bond and no voucher</span>
 <span class="tok-cmd">qsc-cli</span> tx_register_validator --proposer-key attester-0.json \
-  --key-id attester-0 --attester --voucher-key-id validator-0 --fee 0
+  --key-id attester-0 --attester --fee 0
 
 <span class="tok-com"># 3) restart it to sign finality votes</span>
 <span class="tok-cmd">qsc-node</span> --qscdir ~/.qsc-attester --finality-key attester-0.json</pre>
-            <p class="run-note">An attester holds no coin and cannot propose. It signs finality votes with zero weight, and a block pays it an equal share of the attester slice: 25% of the attester pool, about 5% of the block reward. One bonded validator vouches for two attester keys; the first slot is free, the second holds a 50 QSC deposit.</p>
+            <p class="run-note">An attester holds no coin and cannot propose. It signs finality votes with zero weight, and a block pays it an equal share of the attester slice: 25% of the attester pool, about 5% of the block reward. It registers on its own signature: no bond, no voucher, no deposit. The chain allows 64 bond-free attesters and one node per IP address; a full tier rejects the transaction.</p>
           </article>
         </div>
       </div>
