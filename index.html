@@ -62,6 +62,7 @@
       <ul class="nav-links" id="nav">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="technology.html">Technology</a></li>
+        <li><a href="app.html">App</a></li>
         <li><a href="http://148.116.88.170:8080/?lang=en" target="_blank" rel="noopener">Explorer</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -368,32 +369,6 @@
             <pre><span class="tok-com"># one command: free key, no bond and no balance, then start</span>
 <span class="tok-cmd">qsc-run-node</span> --role attester --register</pre>
             <p class="run-note">An attester holds no coin and cannot propose. It signs finality votes with zero weight, and a block pays it an equal share of the attester slice: 25% of the attester pool, about 5% of the block reward. It registers on its own signature: no bond, no voucher, no deposit. The chain allows 64 bond-free attesters and one node per IP address; a full tier rejects the transaction, and a slot returns when its key exits or is slashed.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="wallet">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Hold and send</span>
-          <h2 class="section-title">The QSC wallet <span class="accent">for Android.</span></h2>
-          <p class="section-lead">Create a post-quantum wallet and move QSC from a phone. The keys stay on the device, and the wallet file is the same format the node uses, so a backup opens in either one.</p>
-        </div>
-        <div class="grid-2">
-          <article class="card reveal">
-            <div class="icon"><svg><use href="#i-wallet"/></svg></div>
-            <h3>QSC Wallet 1.0.0</h3>
-            <p>Android 8.0 or newer &middot; 4.4 MB &middot; signed release build</p>
-            <p style="margin-top:18px"><a class="btn btn-primary" href="assets/apk/qsc-wallet-android-1.0.0.apk" download>Download the APK</a></p>
-            <p style="margin-top:14px;font-size:0.82rem">SHA-256 <span style="word-break:break-all;color:var(--muted-2)">5eb30324e0f70957b087ac71c9e92f8105f12f6bc44d9f12abe49a0e4ea07f56</span></p>
-            <p style="margin-top:14px;font-size:0.82rem">Android asks you to allow installs from this page the first time. The app is not on Google Play.</p>
-          </article>
-          <article class="card teal reveal" data-delay="1">
-            <div class="icon"><svg><use href="#i-shield"/></svg></div>
-            <h3>What it does</h3>
-            <p>Create a wallet with ML-DSA-44, ML-DSA-65, ML-DSA-87 or SLH-DSA-SHA2-256s. Import an existing <b>wallet.json</b> or open one from a file. Show balance, stake and pending rewards. Send with an optional fee, receive with a QR code, and export an encrypted backup.</p>
-            <p style="margin-top:14px">Keys are encrypted with a key held by the Android Keystore and cannot be exported. Screenshots are blocked. The app talks to a node on its public gRPC port, and you can change the endpoint in Settings.</p>
           </article>
         </div>
       </div>
