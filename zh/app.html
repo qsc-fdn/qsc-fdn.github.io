@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>应用 — QSC 安卓与 iPhone 钱包 | QSC</title>
-  <meta name="description" content="下载 QSC 安卓与 iPhone 钱包：使用 ML-DSA 与 SLH-DSA 密钥的抗量子钱包，在手机上收发 QSC。">
+  <title>应用 — QSC 安卓、iPhone 与浏览器钱包 | QSC</title>
+  <meta name="description" content="获取 QSC 钱包：安卓与 iPhone 应用，以及可直接在浏览器打开的网页钱包。使用 ML-DSA 与 SLH-DSA 密钥的抗量子钱包。">
   <meta name="theme-color" content="#05070f">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="alternate" hreflang="en" href="https://qsc-fdn.github.io/app.html">
@@ -80,14 +80,14 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb reveal"><a href="index.html">首页</a> / <span>应用</span></div>
-        <h1 class="reveal" data-delay="1">QSC <span class="gradient-text">安卓与 iPhone 钱包</span>。</h1>
-        <p class="lead reveal" data-delay="2">在手机上创建抗量子钱包并收发 QSC。密钥只留在设备上，钱包文件与节点使用同一格式，因此备份可以在任意一端打开。</p>
+        <h1 class="reveal" data-delay="1">QSC <span class="gradient-text">手机与浏览器钱包</span>。</h1>
+        <p class="lead reveal" data-delay="2">在手机或浏览器上创建抗量子钱包并收发 QSC。钱包文件用你的密码加密，且与节点使用同一格式，因此备份可以在任意一端打开。</p>
       </div>
     </section>
 
     <section class="section section-tight">
       <div class="container">
-        <div class="grid-2">
+        <div class="grid-3">
           <article class="card reveal">
             <div class="icon"><svg><use href="#i-wallet"/></svg></div>
             <h3>QSC 安卓钱包 1.0.4</h3>
@@ -103,6 +103,13 @@
             <p style="margin-top:18px"><a class="btn btn-primary" href="../assets/ipa/qsc-wallet-ios-1.0-unsigned.ipa" download>下载 IPA</a></p>
             <p style="margin-top:14px;font-size:0.82rem">SHA-256 <span style="word-break:break-all;color:var(--muted-2)">607ab465df0411f6228c23a2b90a6227db6076cb4d6b8986660d62879564893f</span></p>
             <p style="margin-top:14px;font-size:0.82rem">iPhone 无法直接安装未签名的应用。请用 Xcode 和你的 Apple ID 签名，或使用 AltStore、Sideloadly 等侧载工具。免费的 Apple ID 就够在自己的手机上安装，但 Xcode 必须先连接过这台手机，才能完成签名。若要安装到其他人的手机，需要付费的 Apple Developer Program。该应用未上架 App Store。</p>
+          </article>
+          <article class="card teal reveal" data-delay="2">
+            <div class="icon"><svg><use href="#i-globe"/></svg></div>
+            <h3>QSC 浏览器钱包</h3>
+            <p>手机或电脑都能用 &middot; 无需安装 &middot; 可导入 wallet.json</p>
+            <p style="margin-top:18px"><a class="btn btn-primary" href="https://151.145.54.229/" target="_blank" rel="noopener">打开浏览器钱包</a></p>
+            <p style="margin-top:14px;font-size:0.82rem">浏览器钱包由 QSC 节点主机 151.145.54.229 通过 HTTPS 提供。新钱包在该主机上生成，随后在你的浏览器中用你的密码加密。每笔转账都在浏览器内签名，加密的钱包文件保存在当前浏览器中，请做好备份：浏览器数据被清除后钱包会丢失。你也可以把该页面添加到手机主屏幕。</p>
           </article>
         </div>
       </div>
