@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>应用 — QSC 安卓钱包 | QSC</title>
-  <meta name="description" content="下载 QSC 安卓钱包：使用 ML-DSA 与 SLH-DSA 密钥的抗量子钱包，在手机上收发 QSC。">
+  <title>应用 — QSC 安卓与 iPhone 钱包 | QSC</title>
+  <meta name="description" content="下载 QSC 安卓与 iPhone 钱包：使用 ML-DSA 与 SLH-DSA 密钥的抗量子钱包，在手机上收发 QSC。">
   <meta name="theme-color" content="#05070f">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="alternate" hreflang="en" href="https://qsc-fdn.github.io/app.html">
@@ -80,8 +80,8 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb reveal"><a href="index.html">首页</a> / <span>应用</span></div>
-        <h1 class="reveal" data-delay="1">QSC <span class="gradient-text">安卓钱包</span>。</h1>
-        <p class="lead reveal" data-delay="2">在手机上创建抗量子钱包并收发 QSC。密钥只留在设备上，钱包文件与节点使用同一格式，因此备份可以在两边打开。</p>
+        <h1 class="reveal" data-delay="1">QSC <span class="gradient-text">安卓与 iPhone 钱包</span>。</h1>
+        <p class="lead reveal" data-delay="2">在手机上创建抗量子钱包并收发 QSC。密钥只留在设备上，钱包文件与节点使用同一格式，因此备份可以在任意一端打开。</p>
       </div>
     </section>
 
@@ -90,17 +90,37 @@
         <div class="grid-2">
           <article class="card reveal">
             <div class="icon"><svg><use href="#i-wallet"/></svg></div>
-            <h3>QSC 钱包 1.0.3</h3>
+            <h3>QSC 安卓钱包 1.0.3</h3>
             <p>Android 8.0 或更高 &middot; 4.4 MB &middot; 已签名的正式版</p>
             <p style="margin-top:18px"><a class="btn btn-primary" href="../assets/apk/qsc-wallet-android-1.0.3.apk" download>下载 APK</a></p>
             <p style="margin-top:14px;font-size:0.82rem">SHA-256 <span style="word-break:break-all;color:var(--muted-2)">80082e4ec32f722ed367823c2cbf80c3714219c2e5f121c49b1760e930962a5c</span></p>
             <p style="margin-top:14px;font-size:0.82rem">首次安装时，Android 会让你允许从本页安装应用。该应用未上架 Google Play。</p>
           </article>
           <article class="card teal reveal" data-delay="1">
+            <div class="icon"><svg><use href="#i-wallet"/></svg></div>
+            <h3>QSC iPhone 钱包 1.0</h3>
+            <p>iOS 16 或更高 &middot; 423 KB &middot; 未签名版本</p>
+            <p style="margin-top:18px"><a class="btn btn-primary" href="../assets/ipa/qsc-wallet-ios-1.0-unsigned.ipa" download>下载 IPA</a></p>
+            <p style="margin-top:14px;font-size:0.82rem">SHA-256 <span style="word-break:break-all;color:var(--muted-2)">607ab465df0411f6228c23a2b90a6227db6076cb4d6b8986660d62879564893f</span></p>
+            <p style="margin-top:14px;font-size:0.82rem">iPhone 无法直接安装未签名的应用。请用 Xcode 和你的 Apple ID 签名，或使用 AltStore、Sideloadly 等侧载工具。该应用未上架 App Store。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card reveal">
             <div class="icon"><svg><use href="#i-shield"/></svg></div>
             <h3>功能</h3>
-            <p>用 ML-DSA-44、ML-DSA-65、ML-DSA-87 或 SLH-DSA-SHA2-256s 创建钱包。导入已有的 <b>wallet.json</b> 或从文件打开。查看余额、质押和待领奖励。带可选手续费转账，用二维码收款，并导出加密备份。</p>
-            <p style="margin-top:14px">密钥由 Android Keystore 中的密钥加密，无法导出。应用禁止截屏。它通过节点的公共 gRPC 端口连接，接入点可在设置中修改。界面语言可选英文、中文，或跟随系统。</p>
+            <p>用 ML-DSA-44、ML-DSA-65、ML-DSA-87 或 SLH-DSA-SHA2-256s 创建钱包。导入已有的 <b>wallet.json</b> 或从文件打开。查看余额、质押和待领奖励。带可选手续费转账，用二维码收款，并导出加密备份。界面支持英文和中文，默认跟随手机语言。</p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <div class="icon"><svg><use href="#i-lock"/></svg></div>
+            <h3>密钥与节点</h3>
+            <p>密钥无法导出。安卓端用 Android Keystore 中的密钥加密，并禁止截屏。iPhone 端用 iOS 钥匙串中的密钥加密；该密钥只留在手机上，不会同步到 iCloud。iOS 不允许应用禁止截屏。</p>
+            <p style="margin-top:14px">两个应用都通过节点的公共 gRPC 端口连接，接入点可在设置中修改。</p>
           </article>
         </div>
       </div>
@@ -110,16 +130,16 @@
       <div class="container">
         <div class="bench-wrap reveal">
           <table class="bench-table">
-            <thead><tr><th>版本信息</th><th>详情</th></tr></thead>
+            <thead><tr><th>版本信息</th><th>安卓</th><th>iPhone</th></tr></thead>
             <tbody>
-              <tr><td>版本</td><td>1.0.3（version code 4）</td></tr>
-              <tr><td>文件</td><td>qsc-wallet-android-1.0.3.apk</td></tr>
-              <tr><td>大小</td><td>4,604,031 字节</td></tr>
-              <tr><td>SHA-256</td><td style="word-break:break-all">80082e4ec32f722ed367823c2cbf80c3714219c2e5f121c49b1760e930962a5c</td></tr>
-              <tr><td>Android</td><td>8.0（API 26）或更高，目标 API 35</td></tr>
-              <tr><td>包名</td><td>org.qsc.wallet</td></tr>
-              <tr><td>签名</td><td>正式密钥，APK Signature Scheme v2</td></tr>
-              <tr><td>分发</td><td>仅本页下载，未上架 Google Play</td></tr>
+              <tr><td>版本</td><td>1.0.3（version code 4）</td><td>1.0（build 1）</td></tr>
+              <tr><td>文件</td><td>qsc-wallet-android-1.0.3.apk</td><td>qsc-wallet-ios-1.0-unsigned.ipa</td></tr>
+              <tr><td>大小</td><td>4,604,031 字节</td><td>432,934 字节</td></tr>
+              <tr><td>SHA-256</td><td style="word-break:break-all">80082e4ec32f722ed367823c2cbf80c3714219c2e5f121c49b1760e930962a5c</td><td style="word-break:break-all">607ab465df0411f6228c23a2b90a6227db6076cb4d6b8986660d62879564893f</td></tr>
+              <tr><td>系统</td><td>Android 8.0（API 26）或更高，目标 API 35</td><td>iOS 16 或更高</td></tr>
+              <tr><td>包名</td><td>org.qsc.wallet</td><td>org.qsc.wallet</td></tr>
+              <tr><td>签名</td><td>正式密钥，APK Signature Scheme v2</td><td>无。安装前需要先签名。</td></tr>
+              <tr><td>分发</td><td>仅本页下载，未上架 Google Play</td><td>仅本页下载，未上架 App Store</td></tr>
             </tbody>
           </table>
         </div>
@@ -131,10 +151,11 @@
         <div class="cta-band reveal">
           <div>
             <h2>安装前先校验文件。</h2>
-            <p>运行 <code>shasum -a 256 qsc-wallet-android-1.0.3.apk</code>，与上方的值比较。</p>
+            <p>运行 <code>shasum -a 256 qsc-wallet-android-1.0.3.apk</code> 或 <code>shasum -a 256 qsc-wallet-ios-1.0-unsigned.ipa</code>，与上方的值比较。</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="../assets/apk/qsc-wallet-android-1.0.3.apk" download>下载 APK <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="../assets/apk/qsc-wallet-android-1.0.3.apk" download>安卓 APK <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="../assets/ipa/qsc-wallet-ios-1.0-unsigned.ipa" download>iPhone IPA <svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </div>
