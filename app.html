@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>App — QSC Wallet for Android and iPhone | QSC</title>
-  <meta name="description" content="Download the QSC Wallet for Android and iPhone: a post-quantum wallet with ML-DSA and SLH-DSA keys that sends and receives QSC from a phone.">
+  <title>App — QSC Wallet for Android, iPhone and the browser | QSC</title>
+  <meta name="description" content="Get the QSC Wallet: apps for Android and iPhone, and a web wallet that opens in the browser. A post-quantum wallet with ML-DSA and SLH-DSA keys.">
   <meta name="theme-color" content="#05070f">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="alternate" hreflang="en" href="https://qsc-fdn.github.io/app.html">
@@ -80,14 +80,14 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb reveal"><a href="index.html">Home</a> / <span>App</span></div>
-        <h1 class="reveal" data-delay="1">The QSC wallet <span class="gradient-text">for Android and iPhone</span>.</h1>
-        <p class="lead reveal" data-delay="2">Create a post-quantum wallet and move QSC from a phone. The keys stay on the device, and the wallet file is the same format the node uses, so a backup opens in any of them.</p>
+        <h1 class="reveal" data-delay="1">The QSC wallet <span class="gradient-text">for phones and the browser</span>.</h1>
+        <p class="lead reveal" data-delay="2">Create a post-quantum wallet and move QSC from a phone or a browser. Your password encrypts the wallet file, and that file is the same format the node uses, so a backup opens in any of them.</p>
       </div>
     </section>
 
     <section class="section section-tight">
       <div class="container">
-        <div class="grid-2">
+        <div class="grid-3">
           <article class="card reveal">
             <div class="icon"><svg><use href="#i-wallet"/></svg></div>
             <h3>QSC Wallet for Android 1.0.4</h3>
@@ -103,6 +103,13 @@
             <p style="margin-top:18px"><a class="btn btn-primary" href="assets/ipa/qsc-wallet-ios-1.0-unsigned.ipa" download>Download the IPA</a></p>
             <p style="margin-top:14px;font-size:0.82rem">SHA-256 <span style="word-break:break-all;color:var(--muted-2)">607ab465df0411f6228c23a2b90a6227db6076cb4d6b8986660d62879564893f</span></p>
             <p style="margin-top:14px;font-size:0.82rem">An iPhone does not install an unsigned app. Sign the file with Xcode and your Apple ID, or use a sideload tool such as AltStore or Sideloadly. A free Apple ID is enough for your own phone, but Xcode must see that phone once before it can sign. To install the app on other people's phones, you need the paid Apple Developer Program. The app is not on the App Store.</p>
+          </article>
+          <article class="card teal reveal" data-delay="2">
+            <div class="icon"><svg><use href="#i-globe"/></svg></div>
+            <h3>QSC Wallet in the browser</h3>
+            <p>Any phone or computer &middot; no install &middot; import a wallet.json</p>
+            <p style="margin-top:18px"><a class="btn btn-primary" href="https://151.145.54.229/" target="_blank" rel="noopener">Open the web wallet</a></p>
+            <p style="margin-top:14px;font-size:0.82rem">The web wallet is served over HTTPS from the QSC node host at 151.145.54.229. A new wallet is made on that host and then encrypted in your browser with your password. Each payment is signed in the browser, and the encrypted wallet file stays in this browser, so back it up: a cleared browser loses it. You can add the page to your home screen.</p>
           </article>
         </div>
       </div>
