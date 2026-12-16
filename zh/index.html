@@ -63,7 +63,7 @@
         <li><a href="index.html" aria-current="page">首页</a></li>
         <li><a href="technology.html">技术</a></li>
         <li><a href="app.html">应用</a></li>
-        <li><a href="http://151.145.54.229:8080/?lang=zh" target="_blank" rel="noopener">区块浏览器</a></li>
+        <li><a href="http://170.106.143.251:8080/?lang=zh" target="_blank" rel="noopener">区块浏览器</a></li>
         <li><a href="about.html">关于</a></li>
         <li><a href="contact.html">联系</a></li>
       </ul>
@@ -100,7 +100,7 @@
             <a class="btn btn-ghost" href="technology.html#quickstart">
               <svg><use href="#i-terminal"/></svg> 运行节点
             </a>
-            <a class="btn btn-ghost" href="http://151.145.54.229:8080/?lang=zh" target="_blank" rel="noopener">
+            <a class="btn btn-ghost" href="http://170.106.143.251:8080/?lang=zh" target="_blank" rel="noopener">
               <svg><use href="#i-chart"/></svg> 查看区块浏览器
             </a>
           </div>
@@ -360,7 +360,7 @@
             </div>
             <pre><span class="tok-com"># 一条命令：免费密钥，无需质押和余额，随后启动</span>
 <span class="tok-cmd">qsc-run-node</span> --role attester --register</pre>
-            <p class="run-note">Attester 没有代币，也不能出块。它以零权重签署最终性投票；区块会向它支付 Attester 池的等份：该池的 25%，约为区块奖励的 5%。它凭自己的签名注册：无需质押、无需担保、无需押金。链上允许 64 个免质押 Attester，且每个 IP 地址只能有一个节点；名额满时交易会被拒绝。密钥退出或被罚没时，名额会回收。</p>
+            <p class="run-note">Attester 没有代币，也不能出块。它以零权重签署最终性投票；区块会向它支付 Attester 池的等份：该池的 25%，约为区块奖励的 5%。它凭自己的签名注册：无需质押、无需担保、无需押金。链上允许 1,000 个免质押 Attester，且每个 IP 地址只能有一个节点；每个周期抽取其中 64 个签名。名额满时交易会被拒绝。密钥退出或被罚没时，名额会回收。</p>
           </article>
         </div>
       </div>
@@ -623,7 +623,7 @@ pip install -e .
           <h4>开发者</h4>
           <ul>
             <li><a href="technology.html#quickstart">快速开始</a></li>
-            <li><a href="http://151.145.54.229:8080/?lang=zh" target="_blank" rel="noopener">区块浏览器</a></li>
+            <li><a href="http://170.106.143.251:8080/?lang=zh" target="_blank" rel="noopener">区块浏览器</a></li>
             <li><a href="technology.html#architecture">架构</a></li>
             <li><a href="https://github.com/qsc-fdn/QSC-Node" target="_blank" rel="noopener">QSC 节点</a></li>
             <li><a href="https://github.com/qsc-fdn/QSC-Node/tree/main/docs" target="_blank" rel="noopener">文档</a></li>
