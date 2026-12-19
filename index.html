@@ -314,7 +314,7 @@
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-vote"/></svg></div>
             <h3>Stake to validate</h3>
-            <p><b>1,000 QSC bond.</b> Bonded validators are selected to propose, attest and count toward the two-thirds finality quorum. Rewards can go to a separate mining address: while that address has less than 1,000 QSC staked, its share collects in a pending pool and stakes in full once the pool reaches 1,000 QSC.</p>
+            <p><b>100,000 QSC bond.</b> Bonded validators are selected to propose, attest and count toward the two-thirds finality quorum. Rewards can go to a separate mining address: while that address has less than 100,000 QSC staked, its share collects in a pending pool and stakes in full once the pool reaches 100,000 QSC.</p>
           </article>
           <article class="card teal reveal" data-delay="2">
             <div class="icon"><svg><use href="#i-bolt"/></svg></div>
@@ -357,9 +357,9 @@
             <pre><span class="tok-com"># 1) write the key and config.yml; it prints the address to fund</span>
 <span class="tok-cmd">qsc-run-node</span> --role validator --no-start
 
-<span class="tok-com"># 2) once 1,000 QSC is there, register, then start</span>
+<span class="tok-com"># 2) once 100,000 QSC is there, register, then start</span>
 <span class="tok-cmd">qsc-run-node</span> --role validator --register --force</pre>
-            <p class="run-note">The 1,000 QSC bond must be spendable on the printed address before step 2, and it becomes the validator's stake. --force reuses the key and rewrites config.yml, so one key file mines blocks and signs finality votes; keep it mode 0600. Do not list validators in config.yml: the packaged registry is committed by the genesis root.</p>
+            <p class="run-note">The 100,000 QSC bond must be spendable on the printed address before step 2, and it becomes the validator's stake. --force reuses the key and rewrites config.yml, so one key file mines blocks and signs finality votes; keep it mode 0600. Do not list validators in config.yml: the packaged registry is committed by the genesis root.</p>
           </article>
           <article class="code-card reveal" data-delay="2">
             <div class="code-head">
@@ -390,13 +390,13 @@
             <li><svg><use href="#i-check"/></svg><span><b>Liveness instead of a halt.</b> If the scheduled proposer stays silent, the right to propose moves to the next signer in rounds up to 64, and a validator idle for a 288-block window stops counting toward the finality quorum.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Attester rewards split by stake.</b> The proposer earns the remainder plus all transaction fees, recomputed from committed parent state. A validator's share also covers the stake delegated to it: it keeps a 10% commission and pays the rest to its delegators.</span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Delegation without custody.</b> Any holder can delegate to a registered validator. The coin stays staked on the delegator's own account and only its weight is added to the validator, so a validator's liveness penalty and slashing never touch delegated stake.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Economic security with real penalties.</b> Equivocation slashes 100% of bonded and unbonding stake, and every height a validator was due to propose and did not burns 100 QSC (10% of the minimum bond), charged at most once per 288-block window; withdrawals wait through a 14-day unbonding period.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Economic security with real penalties.</b> Equivocation slashes 100% of bonded and unbonding stake, and every height a validator was due to propose and did not burns 10,000 QSC (10% of the minimum bond), charged at most once per 288-block window; withdrawals wait through a 14-day unbonding period.</span></li>
           </ul>
         </div>
         <div class="reveal" data-delay="1">
           <div class="glass" style="padding:26px">
             <div class="consensus-grid" style="margin-top:0">
-              <div class="mini-stat"><div class="value">1,000 QSC</div><div class="label">Minimum stake to propose</div></div>
+              <div class="mini-stat"><div class="value">100,000 QSC</div><div class="label">Minimum stake to propose</div></div>
               <div class="mini-stat"><div class="value">2/3</div><div class="label">Stake-weighted finality</div></div>
               <div class="mini-stat"><div class="value">100%</div><div class="label">Slashing for equivocation</div></div>
               <div class="mini-stat"><div class="value">14 days</div><div class="label">Unbonding period</div></div>
@@ -426,7 +426,7 @@
               <tr><td>Consensus</td><td class="best">BDPoS (bonded draw PoS) + 2/3 finality</td><td>PoS (128-slot epochs)</td><td>PoW (BTC) / PoS (ETH)</td></tr>
               <tr><td>Finality</td><td class="best">Explicit 2/3, per block</td><td>Epoch finality (~4–6 h)</td><td>Probabilistic (BTC) / epoch finality (ETH)</td></tr>
               <tr><td>Smart contracts</td><td class="best">No EVM; focused on secure value transfer</td><td>EVM-derived ZVM + Hyperion Solidity</td><td>Limited scripting (BTC) / EVM (ETH)</td></tr>
-              <tr><td>Node operation</td><td class="best">Permissionless node; 1,000 QSC to validate</td><td>PoS validator / beacon node</td><td>Full node; mining/staking rules vary</td></tr>
+              <tr><td>Node operation</td><td class="best">Permissionless node; 100,000 QSC to validate</td><td>PoS validator / beacon node</td><td>Full node; mining/staking rules vary</td></tr>
               <tr><td>Energy</td><td class="best">CPU-friendly PoS; no ASIC race</td><td>PoS</td><td>PoW (BTC) / PoS (ETH)</td></tr>
               <tr><td>Quantum-safe transport</td><td class="best">Falcon-1024 + ML-KEM-1024, required</td><td>Not publicly documented</td><td>Classical</td></tr>
             </tbody>
