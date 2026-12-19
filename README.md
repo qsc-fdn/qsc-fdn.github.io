@@ -12,8 +12,13 @@ quantum-resistant Layer 1 blockchain.
 
 ## Stack
 
-Static HTML, CSS and vanilla JavaScript. No build step. Served directly by
-GitHub Pages from the `main` branch.
+Static HTML, CSS and vanilla JavaScript. No build step. The site runs at
+<https://www.shorqs.com/> on the Tencent host (deploy with
+`QSC_deploy/tools/deploy_web_tencent.sh`). GitHub Pages also serves a copy
+from the `main` branch.
+
+The web wallet is at <https://shorqs.com/wallet/> and the swap app is at
+<https://www.shorqs.com/swap/>.
 
 ## Local preview
 
