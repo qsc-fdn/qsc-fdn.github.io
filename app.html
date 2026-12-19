@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>App — QSC Wallet for Android, iPhone and the browser | QSC</title>
-  <meta name="description" content="Get the QSC Wallet: apps for Android and iPhone, and a web wallet that opens in the browser. A post-quantum wallet with ML-DSA and SLH-DSA keys.">
+  <title>App — QSC Wallet and QSwap | QSC</title>
+  <meta name="description" content="Get the QSC Wallet for Android, iPhone and the browser, and open QSwap to swap QSC with USDC or USDT. A post-quantum wallet with ML-DSA and SLH-DSA keys.">
   <meta name="theme-color" content="#05070f">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="alternate" hreflang="en" href="https://qsc-fdn.github.io/app.html">
@@ -80,13 +80,18 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb reveal"><a href="index.html">Home</a> / <span>App</span></div>
-        <h1 class="reveal" data-delay="1">The QSC wallet <span class="gradient-text">for phones and the browser</span>.</h1>
-        <p class="lead reveal" data-delay="2">Create a post-quantum wallet and move QSC from a phone or a browser. Your password encrypts the wallet file, and that file is the same format the node uses, so a backup opens in any of them.</p>
+        <h1 class="reveal" data-delay="1">The QSC <span class="gradient-text">wallet and swap apps</span>.</h1>
+        <p class="lead reveal" data-delay="2">Create a post-quantum wallet on a phone or in a browser, and swap QSC with USDC or USDT in the browser. Your password encrypts the wallet file, and that file is the same format the node uses, so a backup opens in any of them.</p>
       </div>
     </section>
 
-    <section class="section section-tight">
+    <section class="section section-tight" id="wallets">
       <div class="container">
+        <div class="section-head reveal" style="margin-bottom:28px">
+          <span class="eyebrow">Wallets</span>
+          <h2 class="section-title">QSC Wallet</h2>
+          <p class="section-lead">The same wallet on Android, iPhone and in the browser. Your password encrypts the wallet file, so it opens in any of them.</p>
+        </div>
         <div class="grid-3">
           <article class="card reveal">
             <div class="icon"><svg><use href="#i-wallet"/></svg></div>
@@ -110,14 +115,6 @@
             <p>Any phone or computer &middot; no install &middot; import a wallet.json</p>
             <p style="margin-top:18px"><a class="btn btn-primary" href="https://170.106.143.251/" target="_blank" rel="noopener">Open the web wallet</a></p>
             <p style="margin-top:14px;font-size:0.82rem">The web wallet is served over HTTPS from the QSC node host at 170.106.143.251. A new wallet is made on that host and then encrypted in your browser with your password. Each payment is signed in the browser, and the encrypted wallet file stays in this browser, so back it up: a cleared browser loses it. You can add the page to your home screen.</p>
-          </article>
-          <article class="card reveal" data-delay="3" style="grid-column:1/-1">
-            <div class="icon"><svg><use href="#i-coins"/></svg></div>
-            <h3>QSwap &mdash; swap QSC with USDC or USDT</h3>
-            <p>Swap in either direction from your browser: USDC or USDT to QSC, or QSC to USDC or USDT. Sign in with your QSC wallet. For the USDC or USDT side, choose an Ethereum wallet: a local wallet made in the app, or a browser wallet such as MetaMask. The page shows a fixed-price quote before you start and keeps your swap history.</p>
-            <p style="margin-top:14px">Both sides lock their coins during a swap, so either both sides complete or both can refund.</p>
-            <p style="margin-top:18px"><a class="btn btn-primary" href="https://170.106.143.251/swap/" target="_blank" rel="noopener">Open the swap app</a></p>
-            <p style="margin-top:14px;font-size:0.82rem">The swap app is served over HTTPS from the QSC node host at 170.106.143.251. Your QSC wallet stays in this browser, and you sign in with its key.</p>
           </article>
         </div>
       </div>
@@ -173,6 +170,24 @@
             <a class="btn btn-ghost" href="assets/ipa/qsc-wallet-ios-1.0-unsigned.ipa" download>iPhone IPA <svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="qswap">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:28px">
+          <span class="eyebrow">Swap app</span>
+          <h2 class="section-title">QSwap</h2>
+          <p class="section-lead">A separate browser app that swaps QSC with USDC or USDT. It is not a wallet.</p>
+        </div>
+        <article class="card reveal">
+          <div class="icon"><svg><use href="#i-coins"/></svg></div>
+          <h3>Swap QSC with USDC or USDT</h3>
+          <p>Swap in either direction from your browser: USDC or USDT to QSC, or QSC to USDC or USDT. Sign in with your QSC wallet. For the USDC or USDT side, choose an Ethereum wallet: a local wallet made in the app, or a browser wallet such as MetaMask. The page shows a fixed-price quote before you start and keeps your swap history.</p>
+          <p style="margin-top:14px">Both sides lock their coins during a swap, so either both sides complete or both can refund.</p>
+          <p style="margin-top:18px"><a class="btn btn-primary" href="https://170.106.143.251/swap/" target="_blank" rel="noopener">Open the swap app</a></p>
+          <p style="margin-top:14px;font-size:0.82rem">The swap app is served over HTTPS from the QSC node host at 170.106.143.251. Your QSC wallet stays in this browser, and you sign in with its key.</p>
+        </article>
       </div>
     </section>
   </main>
