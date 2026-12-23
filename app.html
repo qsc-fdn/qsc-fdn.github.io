@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>App — QSC Wallet and QSwap | QSC</title>
-  <meta name="description" content="Get the QSC Wallet for Android, iPhone and the browser, and open QSwap to swap QSC with USDC or USDT. A post-quantum wallet with ML-DSA and SLH-DSA keys.">
+  <meta name="description" content="Get the QSC Wallet for Android and the browser, and open QSwap to swap QSC with USDC or USDT. A post-quantum wallet with ML-DSA and SLH-DSA keys.">
   <meta name="theme-color" content="#05070f">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="alternate" hreflang="en" href="https://www.shorqs.com/app.html">
@@ -90,9 +90,9 @@
         <div class="section-head reveal" style="margin-bottom:20px">
           <span class="eyebrow">Wallets</span>
           <h2 class="section-title">QSC Wallet</h2>
-          <p class="section-lead">The same wallet on Android, iPhone and in the browser. Your password encrypts the wallet file, so it opens in any of them.</p>
+          <p class="section-lead">The same wallet on Android and in the browser. Your password encrypts the wallet file, so it opens in both.</p>
         </div>
-        <div class="grid-3">
+        <div class="grid-2">
           <article class="card reveal">
             <div class="icon"><svg><use href="#i-wallet"/></svg></div>
             <h3>QSC Wallet for Android 1.0.15</h3>
@@ -102,14 +102,6 @@
             <p style="margin-top:14px;font-size:0.82rem">Android asks you to allow installs from this page the first time. The app is not on Google Play.</p>
           </article>
           <article class="card teal reveal" data-delay="1">
-            <div class="icon"><svg><use href="#i-wallet"/></svg></div>
-            <h3>QSC Wallet for iPhone 1.0</h3>
-            <p>iOS 16 or newer &middot; 423 KB &middot; unsigned build</p>
-            <p style="margin-top:18px"><a class="btn btn-primary" href="assets/ipa/qsc-wallet-ios-1.0-unsigned.ipa" download>Download the IPA</a></p>
-            <p style="margin-top:14px;font-size:0.82rem">SHA-256 <span style="word-break:break-all;color:var(--muted-2)">607ab465df0411f6228c23a2b90a6227db6076cb4d6b8986660d62879564893f</span></p>
-            <p style="margin-top:14px;font-size:0.82rem">An iPhone does not install an unsigned app. Sign the file with Xcode and your Apple ID, or use a sideload tool such as AltStore or Sideloadly. A free Apple ID is enough for your own phone, but Xcode must see that phone once before it can sign. To install the app on other people's phones, you need the paid Apple Developer Program. The app is not on the App Store.</p>
-          </article>
-          <article class="card teal reveal" data-delay="2">
             <div class="icon"><svg><use href="#i-globe"/></svg></div>
             <h3>QSC Wallet in the browser</h3>
             <p>Any phone or computer &middot; no install &middot; import a wallet.json</p>
@@ -131,8 +123,8 @@
           <article class="card reveal" data-delay="1">
             <div class="icon"><svg><use href="#i-lock"/></svg></div>
             <h3>Keys and the node</h3>
-            <p>Keys cannot be exported. On Android, a key in the Android Keystore encrypts them, and the app blocks screenshots. On iPhone, a key in the iOS Keychain encrypts them; that key stays on the phone and is not copied to iCloud. iOS does not let an app block screenshots.</p>
-            <p style="margin-top:14px">Both apps talk to a node on its public gRPC port, and you can change the endpoint in Settings.</p>
+            <p>Keys cannot be exported. On Android, a key in the Android Keystore encrypts them, and the app blocks screenshots.</p>
+            <p style="margin-top:14px">The app talks to a node on its public gRPC port, and you can change the endpoint in Settings.</p>
           </article>
         </div>
       </div>
@@ -142,16 +134,16 @@
       <div class="container">
         <div class="bench-wrap reveal">
           <table class="bench-table">
-            <thead><tr><th>Release</th><th>Android</th><th>iPhone</th></tr></thead>
+            <thead><tr><th>Release</th><th>Android</th></tr></thead>
             <tbody>
-              <tr><td>Version</td><td>1.0.15 (version code 16)</td><td>1.0 (build 1)</td></tr>
-              <tr><td>File</td><td>qsc-wallet-android-1.0.15.apk</td><td>qsc-wallet-ios-1.0-unsigned.ipa</td></tr>
-              <tr><td>Size</td><td>4,643,590 bytes</td><td>432,934 bytes</td></tr>
-              <tr><td>SHA-256</td><td style="word-break:break-all">4882cf4dda8cd02bbcb19ec716feafb672e2dacfcda7675b18c41e402b06a4b2</td><td style="word-break:break-all">607ab465df0411f6228c23a2b90a6227db6076cb4d6b8986660d62879564893f</td></tr>
-              <tr><td>System</td><td>Android 8.0 (API 26) or newer, target API 35</td><td>iOS 16 or newer</td></tr>
-              <tr><td>Package</td><td>org.qsc.wallet</td><td>org.qsc.wallet</td></tr>
-              <tr><td>Signing</td><td>Release key, APK Signature Scheme v2</td><td>None. Sign it before you install it.</td></tr>
-              <tr><td>Distribution</td><td>This page only, not Google Play</td><td>This page only, not the App Store</td></tr>
+              <tr><td>Version</td><td>1.0.15 (version code 16)</td></tr>
+              <tr><td>File</td><td>qsc-wallet-android-1.0.15.apk</td></tr>
+              <tr><td>Size</td><td>4,643,590 bytes</td></tr>
+              <tr><td>SHA-256</td><td style="word-break:break-all">4882cf4dda8cd02bbcb19ec716feafb672e2dacfcda7675b18c41e402b06a4b2</td></tr>
+              <tr><td>System</td><td>Android 8.0 (API 26) or newer, target API 35</td></tr>
+              <tr><td>Package</td><td>org.qsc.wallet</td></tr>
+              <tr><td>Signing</td><td>Release key, APK Signature Scheme v2</td></tr>
+              <tr><td>Distribution</td><td>This page only, not Google Play</td></tr>
             </tbody>
           </table>
         </div>
@@ -163,11 +155,10 @@
         <div class="cta-band reveal">
           <div>
             <h2>Check the file before you install.</h2>
-            <p>Run <code>shasum -a 256 qsc-wallet-android-1.0.15.apk</code> or <code>shasum -a 256 qsc-wallet-ios-1.0-unsigned.ipa</code> and compare it with the value above.</p>
+            <p>Run <code>shasum -a 256 qsc-wallet-android-1.0.15.apk</code> and compare it with the value above.</p>
           </div>
           <div class="cta-actions">
             <a class="btn btn-primary" href="assets/apk/qsc-wallet-android-1.0.15.apk" download>Android APK <svg><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-ghost" href="assets/ipa/qsc-wallet-ios-1.0-unsigned.ipa" download>iPhone IPA <svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </div>
