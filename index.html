@@ -508,11 +508,11 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Roadmap</span>
-          <h2 class="section-title">Shipping consensus changes responsibly.</h2>
-          <p class="section-lead">The roadmap has three tiers: live features and next upgrades, planned work, and long-term research. Each change ships one at a time behind a hard fork.</p>
+          <h2 class="section-title">Shipping consensus changes responsibly — and making QSC usable.</h2>
+          <p class="section-lead">Now, next, planned, research. Mainnet is live past block height 12,000. Each consensus change ships one at a time behind a hard fork.</p>
         </div>
         <div class="roadmap">
-          <h3 class="road-tier reveal">Tier 1 — Live and next</h3>
+          <h3 class="road-tier reveal">Now — live</h3>
           <div class="road-item done reveal">
             <div class="marker">01</div>
             <div>
@@ -548,101 +548,123 @@
               <p>Key-health reporting, BIP39 24-word wallet recovery and bounded finality certificates run on mainnet. Next upgrades: automatic on-chain rotation and recovery, and succinct vote aggregation.</p>
             </div>
           </div>
-          <div class="road-item reveal" data-delay="5">
+          <div class="road-item active reveal" data-delay="6">
             <div class="marker">06</div>
+            <div>
+              <h3>Web &amp; Android wallets <span class="pill active">Hardening</span></h3>
+              <p>Local keys and verified signing in the browser and on Android — in release hardening before general availability.</p>
+            </div>
+          </div>
+          <div class="road-item active reveal" data-delay="7">
+            <div class="marker">07</div>
+            <div>
+              <h3>QSwap atomic swaps <span class="pill active">Rollout</span></h3>
+              <p>QSC ↔ USDC/USDT atomic swaps: code ready, production rollout in progress, starting with small caps.</p>
+            </div>
+          </div>
+          <h3 class="road-tier reveal">Next</h3>
+          <div class="road-item reveal" data-delay="1">
+            <div class="marker">08</div>
+            <div>
+              <h3>Node operator onboarding <span class="pill next">Next</span></h3>
+              <p>One-command install, a public seed list and an operator guide, so anyone can run a full node or validator.</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="2">
+            <div class="marker">09</div>
             <div>
               <h3>P2P discovery &amp; gossip upgrade <span class="pill next">Next</span></h3>
               <p>Replace the current peer discovery and block gossip with libp2p / discv5 and gossipsub, and add full headers-first streaming.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="6">
-            <div class="marker">07</div>
+            <div class="marker">10</div>
             <div>
               <h3>Light-client header proofs <span class="pill next">Next</span></h3>
               <p>Let a light client check an account proof against a block header without the full state. Account proofs and stateless verification already run on mainnet.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="7">
-            <div class="marker">08</div>
+            <div class="marker">11</div>
             <div>
               <h3>Mandatory PQ transport over QUIC <span class="pill next">Next</span></h3>
               <p>Move the encrypted peer stream onto QUIC with hybrid X25519+ML-KEM, so post-quantum transport is mandatory by construction. PQ encryption is already the default.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="8">
-            <div class="marker">09</div>
+            <div class="marker">12</div>
             <div>
               <h3>Succinct finality certificates <span class="pill next">Next</span></h3>
               <p>Aggregate the sampled signers of each finality certificate into one succinct proof, so a certificate for 1,000 validators stays under 10 KB.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="9">
-            <div class="marker">10</div>
+            <div class="marker">13</div>
             <div>
               <h3>On-chain recovery, vesting &amp; multisig treasury <span class="pill next">Next</span></h3>
               <p>Add a recovery key that restores an account on-chain, consensus-enforced vesting for founders and treasury, and a multisig treasury.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="10">
-            <div class="marker">11</div>
+            <div class="marker">14</div>
             <div>
               <h3>Automatic key rotation &amp; parameter governance <span class="pill next">Next</span></h3>
               <p>Rotate keys automatically before the signature budget runs out, reject retired keys, and add on-chain governance for staking and finality parameters and validator key change.</p>
             </div>
           </div>
-          <h3 class="road-tier reveal">Tier 2 — Planned</h3>
+          <h3 class="road-tier reveal">Planned</h3>
           <div class="road-item reveal" data-delay="1">
-            <div class="marker">12</div>
+            <div class="marker">15</div>
             <div>
               <h3>On-chain governance, timelocks &amp; treasury spending <span class="pill active">Partly live</span></h3>
               <p>Timelocked payments run on mainnet, and the policy record governs signature-scheme changes. Next: governance for staking and finality parameters, a multisig treasury, and consensus-enforced vesting.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="2">
-            <div class="marker">13</div>
+            <div class="marker">16</div>
             <div>
               <h3>State and history expiry <span class="pill active">Partly live</span></h3>
               <p>State-tree history and old finality certificates are pruned automatically while the node runs. Next: automatic online pruning of block and transaction bodies.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="3">
-            <div class="marker">14</div>
+            <div class="marker">17</div>
             <div>
               <h3>Encrypted mempool &amp; commit-reveal ordering <span class="pill next">Planned</span></h3>
               <p>Hide pending transactions from front-running by encrypting them and revealing them only after the block is fixed.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="4">
-            <div class="marker">15</div>
+            <div class="marker">18</div>
             <div>
               <h3>Light-client bridges <span class="pill next">Planned</span></h3>
               <p>A trustless bridge to Bitcoin or Cosmos, built on light-client header proofs. Atomic swaps with USDC/USDT already run in QSwap.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="5">
-            <div class="marker">16</div>
+            <div class="marker">19</div>
             <div>
               <h3>Observability, fuzzing &amp; formal checks <span class="pill active">Partly live</span></h3>
               <p>Prometheus metrics and alert rules run on nodes. Next: OpenTelemetry traces, fuzzing, and formal checks of the consensus rules.</p>
             </div>
           </div>
-          <h3 class="road-tier reveal">Tier 3 — Research</h3>
+          <h3 class="road-tier reveal">Research</h3>
           <div class="road-item reveal" data-delay="1">
-            <div class="marker">17</div>
+            <div class="marker">20</div>
             <div>
               <h3>New PQC protocols <span class="pill next">Research</span></h3>
               <p>Track new post-quantum standards for signatures, key exchange and hashing. Adopt a scheme after review, test vectors, an audit and a benchmark, through the on-chain scheme policy.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="2">
-            <div class="marker">18</div>
+            <div class="marker">21</div>
             <div>
               <h3>AI governance <span class="pill next">Research</span></h3>
               <p>AI agents watch the chain, draft proposals and check them. AI advises only: bonded stake still approves every change, and no AI holds a key or votes alone.</p>
             </div>
           </div>
           <div class="road-item reveal" data-delay="3">
-            <div class="marker">19</div>
+            <div class="marker">22</div>
             <div>
               <h3>Self-evolution <span class="pill next">Research</span></h3>
               <p>Network tooling proposes, tests and checks upgrades. Activation follows the normal hard-fork and governance rules, with human review and an audit.</p>
