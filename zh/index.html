@@ -499,9 +499,10 @@
         <div class="section-head reveal">
           <span class="eyebrow">路线图</span>
           <h2 class="section-title">负责任地交付共识变更。</h2>
-          <p class="section-lead">QSC 主网目前已运行第 01 至 05 项。第 06 至 11 项是后续功能，每次一项，均以硬分叉为门槛。</p>
+          <p class="section-lead">路线图分为三层：已运行功能与后续升级、规划中的工作，以及长期研究。每项变更都以硬分叉为门槛，逐项交付。</p>
         </div>
         <div class="roadmap">
+          <h3 class="road-tier reveal">第一层 — 已运行与后续</h3>
           <div class="road-item done reveal">
             <div class="marker">01</div>
             <div>
@@ -577,6 +578,64 @@
             <div>
               <h3>自动密钥轮换与参数治理 <span class="pill next">后续</span></h3>
               <p>在签名额度耗尽前自动轮换密钥、拒绝已退役的密钥，并为质押与最终性参数以及验证者密钥更换加入链上治理。</p>
+            </div>
+          </div>
+          <h3 class="road-tier reveal">第二层 — 规划中</h3>
+          <div class="road-item reveal" data-delay="1">
+            <div class="marker">12</div>
+            <div>
+              <h3>链上治理、时间锁与金库支出 <span class="pill active">部分运行</span></h3>
+              <p>时间锁支付已在主网运行，策略记录治理签名方案的变更。后续：质押与最终性参数的治理、多签金库，以及由共识强制执行的归属。</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="2">
+            <div class="marker">13</div>
+            <div>
+              <h3>状态与历史过期 <span class="pill active">部分运行</span></h3>
+              <p>状态树历史与旧的最终性证书会在节点运行时自动清理。后续：自动在线清理区块体与交易数据。</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="3">
+            <div class="marker">14</div>
+            <div>
+              <h3>加密内存池与提交-揭示排序 <span class="pill next">规划中</span></h3>
+              <p>加密待处理交易，并在区块确定后才揭示，防止抢跑。</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="4">
+            <div class="marker">15</div>
+            <div>
+              <h3>轻客户端跨链桥 <span class="pill next">规划中</span></h3>
+              <p>基于轻客户端区块头证明，构建通往比特币或 Cosmos 的无信任跨链桥。与 USDC/USDT 的原子交换已在 QSwap 运行。</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="5">
+            <div class="marker">16</div>
+            <div>
+              <h3>可观测性、模糊测试与形式化检查 <span class="pill active">部分运行</span></h3>
+              <p>节点已提供 Prometheus 指标与告警规则。后续：OpenTelemetry 追踪、模糊测试，以及共识规则的形式化检查。</p>
+            </div>
+          </div>
+          <h3 class="road-tier reveal">第三层 — 研究</h3>
+          <div class="road-item reveal" data-delay="1">
+            <div class="marker">17</div>
+            <div>
+              <h3>新的后量子密码协议 <span class="pill next">研究</span></h3>
+              <p>跟踪签名、密钥交换与哈希的新后量子标准。经评审、测试向量、审计与基准测试后，通过链上方案策略启用。</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="2">
+            <div class="marker">18</div>
+            <div>
+              <h3>AI 治理 <span class="pill next">研究</span></h3>
+              <p>AI 代理监控链、起草提案并检查提案。AI 只提供建议：每项变更仍由质押权益批准，任何 AI 都不持有密钥或单独投票。</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="3">
+            <div class="marker">19</div>
+            <div>
+              <h3>自我演化 <span class="pill next">研究</span></h3>
+              <p>网络工具提出、测试并检查升级。激活遵循正常的硬分叉与治理规则，并经过人工评审与审计。</p>
             </div>
           </div>
         </div>

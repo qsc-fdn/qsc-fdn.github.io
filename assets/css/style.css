@@ -1290,6 +1290,22 @@ h4 {
   border: 1px solid var(--border);
 }
 
+.road-tier {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 2px;
+  padding-left: 64px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.road-tier:first-child {
+  margin-top: 0;
+}
+
 .code-card {
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
