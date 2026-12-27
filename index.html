@@ -509,7 +509,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Roadmap</span>
           <h2 class="section-title">Shipping consensus changes responsibly.</h2>
-          <p class="section-lead">Every upgrade is hard-fork gated and executed one at a time, with state migrations planned and registered.</p>
+          <p class="section-lead">The QSC mainnet runs every feature below today. Remaining work is an upgrade to the live network, executed one at a time behind a hard fork.</p>
         </div>
         <div class="roadmap">
           <div class="road-item done reveal">
@@ -529,22 +529,22 @@
           <div class="road-item active reveal" data-delay="2">
             <div class="marker">03</div>
             <div>
-              <h3>Bonded staking &amp; finality gadget <span class="pill active">In progress</span></h3>
-              <p>Bonded staking, signed attestations, persisted quorum certificates, 2/3 stake finality, slashing, stake delegation to validators, signed validator exit and two-round prevote/precommit voting with split recovery are in place. An on-chain policy record governs signature-scheme enablement and its own approval rule. Parameter governance and validator key change remain.</p>
+              <h3>Bonded staking &amp; finality gadget <span class="pill done">Live</span></h3>
+              <p>Bonded staking, signed attestations, persisted quorum certificates, 2/3 stake finality, slashing, stake delegation to validators, signed validator exit and two-round prevote/precommit voting with split recovery run on mainnet. An on-chain policy record governs signature-scheme enablement and its own approval rule. Next upgrades: parameter governance and validator key change.</p>
             </div>
           </div>
           <div class="road-item active reveal" data-delay="3">
             <div class="marker">04</div>
             <div>
-              <h3>P2P modernization <span class="pill active">In progress</span></h3>
-              <p>Compact block relay, pipelined header-hash sync, peer scoring and checkpoint snapshots are in place; full headers-first streaming and libp2p / QUIC remain.</p>
+              <h3>P2P modernization <span class="pill done">Live</span></h3>
+              <p>Compact block relay, pipelined header-hash sync, peer scoring, checkpoint snapshots and duplicate-gossip handling run on mainnet. Next upgrades: full headers-first streaming and libp2p / QUIC.</p>
             </div>
           </div>
           <div class="road-item active reveal" data-delay="4">
             <div class="marker">05</div>
             <div>
-              <h3>PQ key lifecycle &amp; aggregation <span class="pill active">In progress</span></h3>
-              <p>Key-health reporting, BIP39 24-word wallet recovery and bounded finality certificates are in place; automatic on-chain rotation/recovery and succinct vote aggregation remain.</p>
+              <h3>PQ key lifecycle &amp; aggregation <span class="pill done">Live</span></h3>
+              <p>Key-health reporting, BIP39 24-word wallet recovery and bounded finality certificates run on mainnet. Next upgrades: automatic on-chain rotation and recovery, and succinct vote aggregation.</p>
             </div>
           </div>
         </div>
