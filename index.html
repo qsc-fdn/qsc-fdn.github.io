@@ -509,7 +509,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Roadmap</span>
           <h2 class="section-title">Shipping consensus changes responsibly.</h2>
-          <p class="section-lead">The QSC mainnet runs every feature below today. Remaining work is an upgrade to the live network, executed one at a time behind a hard fork.</p>
+          <p class="section-lead">The QSC mainnet runs items 01 to 05 today. Items 06 to 11 are the next features, delivered one at a time behind a hard fork.</p>
         </div>
         <div class="roadmap">
           <div class="road-item done reveal">
@@ -545,6 +545,48 @@
             <div>
               <h3>PQ key lifecycle &amp; aggregation <span class="pill done">Live</span></h3>
               <p>Key-health reporting, BIP39 24-word wallet recovery and bounded finality certificates run on mainnet. Next upgrades: automatic on-chain rotation and recovery, and succinct vote aggregation.</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="5">
+            <div class="marker">06</div>
+            <div>
+              <h3>P2P discovery &amp; gossip upgrade <span class="pill next">Next</span></h3>
+              <p>Replace the current peer discovery and block gossip with libp2p / discv5 and gossipsub, and add full headers-first streaming.</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="6">
+            <div class="marker">07</div>
+            <div>
+              <h3>Light-client header proofs <span class="pill next">Next</span></h3>
+              <p>Let a light client check an account proof against a block header without the full state. Account proofs and stateless verification already run on mainnet.</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="7">
+            <div class="marker">08</div>
+            <div>
+              <h3>Mandatory PQ transport over QUIC <span class="pill next">Next</span></h3>
+              <p>Move the encrypted peer stream onto QUIC with hybrid X25519+ML-KEM, so post-quantum transport is mandatory by construction. PQ encryption is already the default.</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="8">
+            <div class="marker">09</div>
+            <div>
+              <h3>Succinct finality certificates <span class="pill next">Next</span></h3>
+              <p>Aggregate the sampled signers of each finality certificate into one succinct proof, so a certificate for 1,000 validators stays under 10 KB.</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="9">
+            <div class="marker">10</div>
+            <div>
+              <h3>On-chain recovery, vesting &amp; multisig treasury <span class="pill next">Next</span></h3>
+              <p>Add a recovery key that restores an account on-chain, consensus-enforced vesting for founders and treasury, and a multisig treasury.</p>
+            </div>
+          </div>
+          <div class="road-item reveal" data-delay="10">
+            <div class="marker">11</div>
+            <div>
+              <h3>Automatic key rotation &amp; parameter governance <span class="pill next">Next</span></h3>
+              <p>Rotate keys automatically before the signature budget runs out, reject retired keys, and add on-chain governance for staking and finality parameters and validator key change.</p>
             </div>
           </div>
         </div>
