@@ -1719,8 +1719,8 @@ html[lang="zh-Hans"] .page-hero h1 .gradient-text {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 36px;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+  gap: 28px;
   padding-bottom: 42px;
   border-bottom: 1px solid var(--border);
 }
