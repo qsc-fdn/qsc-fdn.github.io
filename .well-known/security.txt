@@ -1,0 +1,5 @@
+Contact: mailto:qsc.fdn@gmail.com
+Expires: 2028-01-01T00:00:00.000Z
+Preferred-Languages: en, zh
+Canonical: https://www.shorqs.com/.well-known/security.txt
+Policy: https://www.shorqs.com/faq.html#security

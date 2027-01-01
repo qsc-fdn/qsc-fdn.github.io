@@ -109,18 +109,4 @@
     counters.forEach((el) => co.observe(el));
   }
 
-  const form = document.querySelector('[data-contact-form]');
-  if (form) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const status = form.querySelector('[data-form-status]');
-      if (status) {
-        status.textContent = isZh
-          ? '谢谢。此演示表单尚未连接邮件服务。'
-          : 'Thanks. This demo form is not yet connected to a mail service.';
-        status.style.color = 'var(--teal)';
-      }
-      form.reset();
-    });
-  }
 })();
